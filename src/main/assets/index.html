@@ -419,7 +419,7 @@ function tab(n){
       const m=document.createElement('em'); m.textContent='مشاهده';
       c.append(svg(a.icon),n,d,m);
       c.onclick=()=>{
-        if(a.url){ if(window.App&&App.openUrl) App.openUrl(a.url); else window.open(a.url,'_blank'); }
+        if(a.url){ if(window.App&&App.link) App.link(a.url); else window.open(a.url,'_blank'); }
         else detail(a);
       };
       apps.append(c);
