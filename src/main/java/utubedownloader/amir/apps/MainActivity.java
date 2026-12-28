@@ -69,6 +69,26 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        // دانلود فایل‌هایی مثل APK که از صفحات داخل مرورگر داخلی (مثلاً سایت برنامه‌های دیگر) لمس می‌شوند
+        browser.setDownloadListener((url, userAgent, contentDisposition, mimetype, contentLength) -> {
+            try {
+                String filename = android.webkit.URLUtil.guessFileName(url, contentDisposition, mimetype);
+                android.app.DownloadManager.Request request = new android.app.DownloadManager.Request(Uri.parse(url));
+                request.addRequestHeader("User-Agent", userAgent);
+                request.addRequestHeader("Cookie", CookieManager.getInstance().getCookie(url));
+                request.addRequestHeader("Referer", url);
+                request.setMimeType(mimetype != null && !mimetype.isEmpty() ? mimetype : "application/vnd.android.package-archive");
+                request.setTitle(filename);
+                request.setDescription("در حال دانلود…");
+                request.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, filename);
+                request.allowScanningByMediaScanner();
+                ((android.app.DownloadManager) getSystemService(DOWNLOAD_SERVICE)).enqueue(request);
+                Toast.makeText(MainActivity.this, "دانلود آغاز شد؛ پس از اتمام از اعلان یا Downloads آن را باز کنید.", Toast.LENGTH_LONG).show();
+            } catch (Exception e) {
+                Toast.makeText(MainActivity.this, "دانلود نشد. انترنت را بررسی کنید.", Toast.LENGTH_SHORT).show();
+            }
+        });
         FrameLayout page = new FrameLayout(this);
         page.addView(browser, new FrameLayout.LayoutParams(-1, -1));
         appClose = new android.widget.Button(this);
