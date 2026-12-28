@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#faf6f8;color:#444;text-align:center;padding-bottom:90px}
-header{background:linear-gradient(115deg,#833ab4,#e1306c 55%,#f77737);color:#fff;padding:24px 24px 70px;border-radius:0 0 36px 36px}
+body{margin:0;background:#f9f9f9;color:#444;text-align:center;padding-bottom:90px}
+header{background:linear-gradient(115deg,#cc0000,#ff0000 55%,#ff3d00);color:#fff;padding:24px 24px 70px;border-radius:0 0 36px 36px}
 header h1{margin:0 0 8px;font-size:22px}
 .card{background:#fff;margin:-48px 14px 16px;padding:18px;border-radius:26px;box-shadow:0 3px 12px #0002}
 input,.b{width:100%;border-radius:30px;padding:15px;font-size:16px;margin-top:12px}
 input{margin:0;border:1px solid #777;border-radius:14px}
-.b{border:0;background:#e1306c;color:#fff;font-weight:bold}
-.b.light{background:#fce4ec;color:#e1306c}
+.b{border:0;background:#ff0000;color:#fff;font-weight:bold}
+.b.light{background:#ffe3df;color:#ff0000}
 .b:disabled{opacity:.5}
-progress{display:none;width:100%;margin-top:12px;accent-color:#e1306c}
+progress{display:none;width:100%;margin-top:12px;accent-color:#ff0000}
 section{display:none}section.on{display:block}
 .pad{padding:18px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;box-shadow:0 -1px 8px #0001}
 nav button{flex:1;border:0;background:none;padding:8px 2px;font-size:11px;color:#444}
 nav i{display:block;font-style:normal;font-size:20px;border-radius:20px;margin:0 8px 4px;padding:3px}
-nav .on{color:#e1306c;font-weight:bold}nav .on i{background:#fce4ec}
+nav .on{color:#ff0000;font-weight:bold}nav .on i{background:#ffe3df}
 .field{display:flex;align-items:center;gap:8px;border:1px solid #777;border-radius:14px;padding:0 12px}.field input{flex:1;min-width:0;border:0;outline:0;background:none}
 .row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eee}
-.row img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#fce4ec}
+.row img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#ffe3df}
 .row span{flex:1;text-align:start;font-size:13px;overflow-wrap:anywhere}
-.row button{border:0;background:#fce4ec;border-radius:50%;width:44px;height:44px;font-size:18px}
+.row button{border:0;background:#ffe3df;border-radius:50%;width:44px;height:44px;font-size:18px}
 #pop{display:none;position:fixed;inset:0;background:#0008;align-items:flex-end;z-index:9}
 #pop>div{background:#fff;width:100%;max-height:80%;overflow:auto;border-radius:26px 26px 0 0;padding:18px}
 .tabs{display:flex;gap:8px}
@@ -33,13 +33,13 @@ nav .on{color:#e1306c;font-weight:bold}nav .on i{background:#fce4ec}
 #apps{background:none;box-shadow:none;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
 .app{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #f3dce5;border-radius:22px;padding:16px 10px;box-shadow:0 4px 12px #0001;color:#333}
 .app b{font-size:14px}.app small{font-size:11px;color:#777;line-height:1.6;flex:1}
-.app em{font-style:normal;font-size:12px;color:#e1306c;background:#fce4ec;border-radius:20px;padding:5px 18px}
+.app em{font-style:normal;font-size:12px;color:#ff0000;background:#ffe3df;border-radius:20px;padding:5px 18px}
 .ico{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:18px;vertical-align:middle;flex:none}
 #menu{position:absolute;top:18px;right:14px;background:none;border:0}
 header{position:relative}
 #drawer{display:none;position:fixed;inset:0;background:#0007;z-index:8}
 aside{width:75%;height:100%;background:#fff;padding:24px 16px;text-align:right}
-aside h2{color:#e1306c}
+aside h2{color:#ff0000}
 aside button{display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid #eee;padding:16px 4px;font-size:16px}
 .sheet,#tour{display:none;position:fixed;inset:0;background:#0008;align-items:flex-end;z-index:10}
 .sheet>div,#tour>div{background:#fff;width:100%;max-height:80%;overflow:auto;padding:18px;border-radius:26px 26px 0 0;line-height:2}
@@ -47,33 +47,33 @@ aside button{display:block;width:100%;text-align:right;background:none;border:0;
 textarea{width:100%;border-radius:14px;padding:12px;font-size:16px}
 .card{position:relative;z-index:1}
 body{padding-bottom:110px}
-aside{padding:0;overflow:auto;border-radius:30px 0 0 30px;background:#faf6f8}
-.top{background:linear-gradient(115deg,#833ab4,#e1306c 55%,#f77737);color:#fff;padding:36px 16px 40px;border-radius:0 0 36px 36px;text-align:center;margin-bottom:12px}
+aside{padding:0;overflow:auto;border-radius:30px 0 0 30px;background:#f9f9f9}
+.top{background:linear-gradient(115deg,#cc0000,#ff0000 55%,#ff3d00);color:#fff;padding:36px 16px 40px;border-radius:0 0 36px 36px;text-align:center;margin-bottom:12px}
 .top h2{color:#fff;margin:0}
 aside button{display:flex;align-items:center;gap:12px;width:auto;min-width:90%;margin:10px 5%;background:#fff;border:0;border-radius:18px;box-shadow:0 3px 10px #0001}
-#info{display:none;position:fixed;inset:0;overflow:auto;background:#faf6f8;z-index:7;padding-bottom:100px;line-height:2}
+#info{display:none;position:fixed;inset:0;overflow:auto;background:#f9f9f9;z-index:7;padding-bottom:100px;line-height:2}
 .back{position:absolute;top:18px;right:14px;border:0;background:none;color:#fff;font-size:26px}
 nav{z-index:8}
-body.dark,.dark #info,.dark aside{background:#121014;color:#eee}
-.dark .card,.dark nav,.dark .app,.dark aside button,.dark .sheet>div,.dark #tour>div,.dark #pop>div{background:#201c24;color:#eee;border-color:#3a3140}
+body.dark,.dark #info,.dark aside{background:#0f0f0f;color:#eee}
+.dark .card,.dark nav,.dark .app,.dark aside button,.dark .sheet>div,.dark #tour>div,.dark #pop>div{background:#1f1f1f;color:#eee;border-color:#3f3f3f}
 .dark nav button,.dark .app small{color:#ccc}
-.dark input,.dark textarea{background:#201c24;color:#eee}
-.dark .row{border-color:#3a3140}
+.dark input,.dark textarea{background:#1f1f1f;color:#eee}
+.dark .row{border-color:#3f3f3f}
 </style>
 </head>
 <body>
 <style>
 @font-face{font-family:Marhey;src:url(marhey.ttf)}
-#splash{position:fixed;inset:0;z-index:100;overflow:hidden;background:#0d0820;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+#splash{position:fixed;inset:0;z-index:100;overflow:hidden;background:#0f0f0f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
 #splash .orb{position:absolute;width:130vw;height:130vw;border-radius:50%;animation:drift 8s ease-in-out infinite}
 #splash .logo{position:relative;width:200px;height:200px;animation:pop 1s cubic-bezier(.2,1.4,.4,1) both}
-#splash .halo{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(transparent,#a855f7,#e1306c,#f77737,transparent 85%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:spin 2.4s linear infinite}
+#splash .halo{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(transparent,#ff3d00,#ff0000,#ff3d00,transparent 85%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:spin 2.4s linear infinite}
 #splash .glass{position:absolute;inset:30px;border-radius:40px;background:#ffffff1f;border:1px solid #fff6;box-shadow:0 24px 60px #0008;display:flex;align-items:center;justify-content:center}
 #splash img{width:108px;height:108px;border-radius:26px}
 #splash h1{position:relative;margin:36px 0 6px;font-size:36px;text-shadow:0 6px 24px #000a;animation:rise .8s .4s both}
 #splash p{position:relative;margin:0;color:#e6d9ee;animation:rise .8s .65s both}
 #splash .line{position:absolute;bottom:110px;width:180px;height:4px;border-radius:4px;background:#fff3}
-#splash .line i{display:block;height:4px;border-radius:4px;background:linear-gradient(90deg,#f77737,#e1306c,#a855f7);box-shadow:0 0 14px #e1306c;animation:fill 2.2s ease-in-out both}
+#splash .line i{display:block;height:4px;border-radius:4px;background:linear-gradient(90deg,#ff3d00,#ff0000,#ff3d00);box-shadow:0 0 14px #ff0000;animation:fill 2.2s ease-in-out both}
 #splash .dev{position:absolute;bottom:48px;font-family:Marhey,sans-serif;font-size:18px;color:#eadcf2}
 @keyframes drift{50%{transform:translate(30px,40px) scale(1.15)}}
 @keyframes pop{from{opacity:0;transform:scale(.6)}}
@@ -82,8 +82,8 @@ body.dark,.dark #info,.dark aside{background:#121014;color:#eee}
 </style>
 <div id="splash">
 <div class="orb" style="top:-45vw;left:-45vw;background:radial-gradient(circle,#8b2fd0,transparent 68%)"></div>
-<div class="orb" style="top:25vh;left:5vw;background:radial-gradient(circle,#e1306c99,transparent 68%)"></div>
-<div class="orb" style="bottom:-45vw;left:-35vw;background:radial-gradient(circle,#f7773788,transparent 68%)"></div>
+<div class="orb" style="top:25vh;left:5vw;background:radial-gradient(circle,#ff000099,transparent 68%)"></div>
+<div class="orb" style="bottom:-45vw;left:-35vw;background:radial-gradient(circle,#ff3d0088,transparent 68%)"></div>
 <div class="logo"><div class="halo"></div><div class="glass"></div></div>
 <h1>یوتیوب دانلودر</h1><p>ویدیو و صدا، ساده و سریع</p>
 <div class="line"><i></i></div>
@@ -120,7 +120,7 @@ body.dark,.dark #info,.dark aside{background:#121014;color:#eee}
 <h3>محل ذخیره</h3><p dir="ltr">Download/YouTubeDownloader</p>
 <h3>موتور دانلود</h3><button class="b" onclick="upd.textContent='در حال به‌روزرسانی…';App.update()">به‌روزرسانی موتور دانلود</button><div id="upd"></div>
 <h3>ظاهر</h3><button class="b light" onclick="dark(!document.body.classList.contains('dark'))">حالت تاریک / روشن</button>
-<h3>برنامه</h3><button class="b light" onclick="App.share('https://myappkhana.com/fa')">اشتراک‌گذاری برنامه</button>
+<h3>برنامه</h3><button class="b light" onclick="App.share('https://myappkhana.com/fa/app/utubedownloader')">اشتراک‌گذاری برنامه</button>
 
 <p>نسخهٔ برنامه: ۱</p></div></section>
 <section id="s4"><div class="card" id="apps"></div></section>
@@ -134,11 +134,11 @@ body.dark,.dark #info,.dark aside{background:#121014;color:#eee}
 </nav>
 
 <div id="drawer" onclick="if(event.target===this)drawer(false)"><aside><div class="top"><h2>یوتیوب دانلودر</h2></div>
-<button onclick="drawer(false);tab(3)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M7 14v6"/></svg><span>تنظیمات</span></button>
-<button onclick="page('contact')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z"/></svg><span>ارتباط با ما</span></button>
-<button onclick="page('about')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v6M12 7v.1M3 12a9 9 0 1018 0 9 9 0 10-18 0"/></svg><span>درباره برنامه</span></button>
-<button onclick="page('feed')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span>ارسال بازخورد/نظر</span></button>
-<button onclick="drawer(false);App.share('https://myappkhana.com/fa')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg><span>اشتراک‌گذاری برنامه</span></button>
+<button onclick="drawer(false);tab(3)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M7 14v6"/></svg><span>تنظیمات</span></button>
+<button onclick="page('contact')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z"/></svg><span>ارتباط با ما</span></button>
+<button onclick="page('about')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v6M12 7v.1M3 12a9 9 0 1018 0 9 9 0 10-18 0"/></svg><span>درباره برنامه</span></button>
+<button onclick="page('feed')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span>ارسال بازخورد/نظر</span></button>
+<button onclick="drawer(false);App.share('https://myappkhana.com/fa/app/utubedownloader')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg><span>اشتراک‌گذاری برنامه</span></button>
 </aside></div>
 
 <div id="info">
@@ -147,7 +147,7 @@ body.dark,.dark #info,.dark aside{background:#121014;color:#eee}
 <div id="contact"><p dir="ltr">0790811319</p>
 <button class="b" style="background:#25d366" onclick="App.link('https://wa.me/93790811319')"></button>
 <button class="b" style="background:#229ed9" onclick="App.link('https://t.me/+93790811319')"></button>
-<button class="b" style="background:#f77737" onclick="App.link('sms:+93790811319')"></button></div>
+<button class="b" style="background:#ff3d00" onclick="App.link('sms:+93790811319')"></button></div>
 <div id="about"><p>«یوتیوب دانلودر» راهی ساده و سریع برای ذخیرهٔ ویدیوهای معمولی و Shorts یوتیوب روی گوشی شماست. پیوند را کپی کنید، برنامه را باز کنید و دکمهٔ دانلود را بزنید.</p><p><b>توسعه‌دهنده و برنامه‌نویس: امیر احمدی</b></p></div>
 <div id="feed"><textarea id="note" rows="4" placeholder="نظر خود را بنویسید"></textarea><button class="b" onclick="if(note.value.trim())App.link('https://wa.me/93790811319?text='+encodeURIComponent(note.value))">ارسال در واتساپ</button></div>
 <button class="b light" onclick="info.style.display='none'">بستن</button>
@@ -285,7 +285,11 @@ const ps=new Map([
 ['نرخ اسعار از سرای شهزاده','د سرای شهزاده د اسعارو نرخ'],
 ['ماشین\u200cحساب خرید و فروش','د پېر او پلور ماشین حساب'],
 ['نشانگر تغییر قیمت','د بیې د بدلون نښه'],
-['نمودار تاریخچهٔ نرخ','د نرخ د تاریخچې ګراف']]);
+['نمودار تاریخچهٔ نرخ','د نرخ د تاریخچې ګراف'],
+['اینستا دانلودر','انسټا ډاونلوډر'],
+['دانلود پست، استوری، ریلز و IGTV اینستاگرام','د انسټاګرام پوسټ، سټوري، ریلز او IGTV ډاونلوډ'],
+['حسابدار جیبی','جیبي حسابدار'],
+['ثبت ساده درآمد و هزینه، مدیریت حساب شخصی','د عاید او لګښت ساده ثبت، شخصي حساب مديريت']]);
 const prefixes=[['دانلود نشد: ','ډاونلوډ ونه شو: '],['خطا در آماده‌سازی: ','د چمتو کولو ستونزه: '],['دانلود ','ډاونلوډ ']];
 function tr(text){
   const k=text.trim();
@@ -347,18 +351,22 @@ function setUrl(u){
 }
 // برنامه‌های دیگر خودتان را اینجا بنویسید
 const myApps = [
- {icon:'bag',name:'فروشگاه آنلاین پارمیس',file:'parmis',short:'بهداشتی، زیبایی و لباس خواب',
+ {icon:'bag',name:'فروشگاه آنلاین پارمیس',file:'parmis',url:'https://myappkhana.com/fa/app/parmisstore',short:'بهداشتی، زیبایی و لباس خواب',
   info:['لوازم بهداشتی و زیبایی','لوازم زناشویی','لباس خواب','ارسال درب منزل','ارسال سریع در هرات']},
  {icon:'lock',name:'فروشگاه محرمانه',file:'mahramana',short:'ویژهٔ بزرگسالان (۱۸+)',
   info:['فروشگاه مخصوص بزرگسالان','محصولات زناشویی و محرمانه','لوازم بهداشتی','لباس خواب']},
- {icon:'sim',name:'دستیار سیم‌کارت',file:'simasistant',short:'فعال‌سازی بسته‌های مخابراتی افغانستان',
+ {icon:'sim',name:'دستیار سیم‌کارت',file:'simasistant',url:'https://myappkhana.com/fa/app/dastyarsim',short:'فعال‌سازی بسته‌های مخابراتی افغانستان',
   info:['افغان بی‌سیم (AWCC)','روشن','اتوما (MTN سابق)','اتصالات','سلام','بسته‌های تماس، انترنت و پیام']},
- {icon:'brain',name:'ذهن برتر',file:'zehnbartar',short:'برنامهٔ تقویت ذهن',
+ {icon:'brain',name:'ذهن برتر',file:'zehnbartar',url:'https://myappkhana.com/fa/app/zehn-bartar',short:'برنامهٔ تقویت ذهن',
   info:['سرگرمی و تمرین برای ذهن','جایزهٔ روزانه','امکان افزودن عکس خودتان']},
- {icon:'pin',name:'راه بلد افغانستان',file:'rahblad',short:'نقشهٔ تعاملی افغانستان',
+ {icon:'pin',name:'راه بلد افغانستان',file:'rahblad',url:'https://myappkhana.com/fa/app/rah-balad',short:'نقشهٔ تعاملی افغانستان',
   info:['ولایت‌ها و جاهای دیدنی','خدمات مانند تانک تیل','مسیریابی، فاصله و زمان رسیدن','آب‌وهوا و اوقات نماز','قبله‌نما و اشتراک موقعیت']},
- {icon:'money',name:'نرخ‌نامه',file:'nerkhnameh',short:'نرخ اسعار',
+ {icon:'money',name:'نرخ‌نامه',file:'nerkhnameh',url:'https://myappkhana.com/fa/app/nerkhnaama',short:'نرخ اسعار',
   info:['نرخ اسعار از سرای شهزاده','ماشین‌حساب خرید و فروش','نشانگر تغییر قیمت','نمودار تاریخچهٔ نرخ']},
+ {icon:'insta',name:'اینستا دانلودر',url:'https://myappkhana.com/fa/app/instadownloader',
+  short:'دانلود پست، استوری، ریلز و IGTV اینستاگرام'},
+ {icon:'wallet',name:'حسابدار جیبی',url:'https://myappkhana.com/fa/app/hesabdargb',
+  short:'ثبت ساده درآمد و هزینه، مدیریت حساب شخصی'},
 ];
 const paths={
  bag:'<path d="M5 8h14l-1 13H6zM9 10V6a3 3 0 016 0v4"/>',
@@ -366,9 +374,11 @@ const paths={
  sim:'<path d="M6 3h8l4 4v14H6zM9 11h6v6H9zM12 11v6"/>',
  brain:'<path d="M9 18h6M10 21h4M8 14a6 6 0 118 0c-1 1-1 2-1 2H9s0-1-1-2z"/>',
  pin:'<path d="M12 21s7-6.5 7-12a7 7 0 00-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>',
- money:'<path d="M4 8h15l-4-4M20 16H5l4 4"/>'
+ money:'<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
+ insta:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.3" cy="7.7" r="1"/>',
+ wallet:'<path d="M4 7a2 2 0 012-2h11a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M4 10h14a2 2 0 012 2v2a2 2 0 01-2 2H4"/><circle cx="15.5" cy="13.5" r="1"/>'
 };
-const colors={bag:'#e1306c,#f77737',lock:'#833ab4,#e1306c',sim:'#1565c0,#26c6da',brain:'#6a1b9a,#7e57c2',pin:'#00796b,#43a047',money:'#ef6c00,#f9a825'};
+const colors={bag:'#ff0000,#ff3d00',lock:'#cc0000,#ff0000',sim:'#1565c0,#26c6da',brain:'#6a1b9a,#7e57c2',pin:'#00796b,#43a047',money:'#ef6c00,#f9a825',insta:'#833ab4,#e1306c',wallet:'#2e7d32,#66bb6a'};
 function svg(k){
   const s=document.createElement('span'); s.className='ico';
   s.style.background='linear-gradient(135deg,'+colors[k]+')';
@@ -407,7 +417,12 @@ function tab(n){
       const n=document.createElement('b'); n.textContent=a.name;
       const d=document.createElement('small'); d.textContent=a.short;
       const m=document.createElement('em'); m.textContent='مشاهده';
-      c.append(svg(a.icon),n,d,m); c.onclick=()=>detail(a); apps.append(c);
+      c.append(svg(a.icon),n,d,m);
+      c.onclick=()=>{
+        if(a.url){ if(window.App&&App.openUrl) App.openUrl(a.url); else window.open(a.url,'_blank'); }
+        else detail(a);
+      };
+      apps.append(c);
     });
   }
 }
@@ -417,27 +432,27 @@ function tab(n){
 body.plain{background:#f5f2f7}
 body.plain>header{background:none;color:#262129;padding:18px 60px 0 18px;border-radius:0;min-height:58px}
 body.plain>header{font-size:0}body.plain>header h1{display:none}
-body.plain #menu svg{stroke:#c2185b}
+body.plain #menu svg{stroke:#cc0000}
 .ttl{margin:4px 22px 10px;font-size:28px;text-align:right}
 #s3{padding:0 14px;text-align:right}#s3 .ttl{margin:4px 8px 10px}
 .gh{margin:14px 8px 6px;font-size:13px;color:#66606b}
 .grp{background:#fff;border-radius:18px;overflow:hidden}
 .r{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 14px;border:0;border-bottom:1px solid #f0ecf2;background:none;color:inherit;font-size:15px;text-align:right}
-.r i{width:38px;height:38px;flex:none;border-radius:12px;background:#fce4ec;display:flex;align-items:center;justify-content:center}
+.r i{width:38px;height:38px;flex:none;border-radius:12px;background:#ffe3df;display:flex;align-items:center;justify-content:center}
 .r span{flex:1}.r b{display:block}.r small{display:block;font-size:12px;color:#66606b}
 .r em{font-style:normal;color:#999;font-size:22px}
 .r .sw{width:42px;height:24px;border-radius:20px;background:#ccc;padding:3px;display:flex}
 .sw:before{content:"";width:18px;height:18px;border-radius:50%;background:#fff}
-.dark .sw{background:#c2185b;justify-content:flex-end}
+.dark .sw{background:#cc0000;justify-content:flex-end}
 .seg{display:flex;gap:6px;padding:5px;background:#e9e4ec;border-radius:16px}
-.seg .b{margin:0;padding:11px;border-radius:12px;background:#fff;color:#c2185b}
+.seg .b{margin:0;padding:11px;border-radius:12px;background:#fff;color:#cc0000}
 .seg .b.light{background:none;color:#55505a}
 #upd{margin:8px;font-size:13px;text-align:center}
-body.dark.plain{background:#121014}
+body.dark.plain{background:#0f0f0f}
 .dark.plain>header{background:none;color:#eee}
-.dark .grp{background:#201c24}.dark .r{border-color:#3a3140}
+.dark .grp{background:#1f1f1f}.dark .r{border-color:#3f3f3f}
 .dark .gh,.dark .r small{color:#aaa3b2}
-.dark .seg{background:#201c24}.dark .seg .b{background:#35202d;color:#ff7aa8}
+.dark .seg{background:#1f1f1f}.dark .seg .b{background:#2a1f1f;color:#ff8a80}
 .dark .seg .b.light{background:none;color:#ccc}
 </style>
 <script>
@@ -448,7 +463,7 @@ body.dark.plain{background:#121014}
    ['نسخهٔ فعلی: ۱','اوسنۍ نسخه: ۱']].forEach(x=>ps.set(x[0],x[1]));
 
   function row(path,title,sub,click,end){
-    return '<button class="r" onclick="'+click+'"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg></i><span><b>'+title+'</b><small>'+sub+'</small></span>'+(end||'<em>‹</em>')+'</button>';
+    return '<button class="r" onclick="'+click+'"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#cc0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg></i><span><b>'+title+'</b><small>'+sub+'</small></span>'+(end||'<em>‹</em>')+'</button>';
   }
   document.getElementById('s3').innerHTML=
    '<h1 class="ttl">تنظیمات</h1>'+
@@ -459,7 +474,7 @@ body.dark.plain{background:#121014}
    row('M3 6h6l2 2h10v11H3z','محل ذخیره','Download/YouTubeDownloader','tab(2)')+
    '</div><h2 class="gh">بیشتر</h2><div class="grp">'+
    row('M20 11a8 8 0 10-2 6M20 4v7h-7','موتور دانلود','به‌روزرسانی',"upd.textContent='در حال به‌روزرسانی…';App.update()")+
-   row('M12 15V3M7 8l5-5 5 5M4 14v6h16v-6','اشتراک‌گذاری برنامه','برای دوستان بفرستید',"App.share('https://myappkhana.com/fa')")+
+   row('M12 15V3M7 8l5-5 5 5M4 14v6h16v-6','اشتراک‌گذاری برنامه','برای دوستان بفرستید',"App.share('https://myappkhana.com/fa/app/utubedownloader')")+
     row('M12 3v12M7 10l5 5 5-5M4 20h16','نسخهٔ برنامه','۱','','<em></em>')+
    '</div><div id="upd"></div>';
 
@@ -471,9 +486,9 @@ body.dark.plain{background:#121014}
 <!-- طرح B : ارتباط، درباره، بازخورد -->
 <style>
 #info{flex-direction:column;background:#f5f2f7;line-height:1.8}
-#info>header{flex:none;background:linear-gradient(120deg,#6a1b9a,#c2185b);color:#fff;text-align:right;padding:70px 20px 48px;border-radius:0 0 32px 32px}
+#info>header{flex:none;background:linear-gradient(120deg,#cc0000,#ff3d00);color:#fff;text-align:right;padding:70px 20px 48px;border-radius:0 0 32px 32px}
 #info h1{font-size:26px;margin:0}#psub{font-size:13px}
-#info .back{top:16px;width:44px;height:44px;border-radius:14px;background:#fff;color:#c2185b;font-size:22px}
+#info .back{top:16px;width:44px;height:44px;border-radius:14px;background:#fff;color:#cc0000;font-size:22px}
 #info>.card{background:none;box-shadow:none;margin:-30px 14px 0;padding:0}
 #info>.card>.b{display:none}
 .bx{background:#fff;border-radius:20px;padding:18px;margin-bottom:12px;text-align:right}
@@ -482,12 +497,12 @@ body.dark.plain{background:#121014}
 .soc i{width:68px;height:68px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .soc img,.soc svg{width:36px;height:36px}.soc img{filter:brightness(0) invert(1)}
 .chips{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
-.chips button{border:0;border-radius:30px;padding:11px 18px;background:#fff;color:#a3134a}
-.chips button.sel{background:#c2185b;color:#fff}
+.chips button{border:0;border-radius:30px;padding:11px 18px;background:#fff;color:#b71c1c}
+.chips button.sel{background:#cc0000;color:#fff}
 #feed textarea{border:1px solid #d8d0dc;background:#fff;border-radius:18px}
-#feed .b{border-radius:18px;background:#c2185b}
-.dark #info{background:#121014}.dark #info>.card{background:none}
-.dark .bx,.dark .chips button:not(.sel),.dark #feed textarea{background:#201c24;color:#eee}
+#feed .b{border-radius:18px;background:#cc0000}
+.dark #info{background:#0f0f0f}.dark #info>.card{background:none}
+.dark .bx,.dark .chips button:not(.sel),.dark #feed textarea{background:#1f1f1f;color:#eee}
 </style>
 <script>
 (function(){
@@ -508,7 +523,7 @@ body.dark.plain{background:#121014}
   $('contact').innerHTML='<div class="bx soc">'+
     soc('واتساپ','#25d366','<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>','https://wa.me/93790811319')+
     soc('تلگرام','#fff','<svg class="full" viewBox="0 0 24 24" fill="#26a5e4"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>','https://t.me/+93790811319')+
-    soc('پیامک','#f77737','<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/><g fill="#f77737"><circle cx="7.5" cy="10.5" r="1.4"/><circle cx="12" cy="10.5" r="1.4"/><circle cx="16.5" cy="10.5" r="1.4"/></g></svg>','sms:+93790811319')+
+    soc('پیامک','#ff3d00','<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/><g fill="#ff3d00"><circle cx="7.5" cy="10.5" r="1.4"/><circle cx="12" cy="10.5" r="1.4"/><circle cx="16.5" cy="10.5" r="1.4"/></g></svg>','sms:+93790811319')+
     '</div>';
 
   $('contact').querySelectorAll('img').forEach((m,i)=>{ const f=()=>{ m.outerHTML=[phone,plane][i]; }; m.onerror=f; if(m.complete&&!m.naturalWidth) f(); });
@@ -538,9 +553,9 @@ body.dark.plain{background:#121014}
 <style>nav button:nth-child(4){display:none}</style>
 <!-- دکمهٔ بازگشت تنظیمات -->
 <style>
-#sback{display:none;position:absolute;top:16px;right:14px;width:44px;height:44px;border:0;border-radius:14px;background:#fff;color:#c2185b;font-size:22px}
+#sback{display:none;position:absolute;top:16px;right:14px;width:44px;height:44px;border:0;border-radius:14px;background:#fff;color:#cc0000;font-size:22px}
 body.plain #sback{display:block}body.plain #menu{display:none}
-.dark #sback{background:#201c24;color:#ff7aa8}
+.dark #sback{background:#1f1f1f;color:#ff8a80}
 </style>
 <script>
 (function(){
@@ -560,14 +575,14 @@ body.plain #sback{display:block}body.plain #menu{display:none}
 <style>.soc svg.full{width:68px;height:68px}</style>
 <!-- سربرگ یکسان همهٔ صفحات -->
 <style>
-body>header,body.plain>header,#info>header{background:linear-gradient(115deg,#833ab4,#e1306c 55%,#f77737)!important;color:#fff!important;text-align:center;padding:24px 56px 70px;border-radius:0 0 36px 36px;font-size:16px;min-height:150px}
+body>header,body.plain>header,#info>header{background:linear-gradient(115deg,#cc0000,#ff0000 55%,#ff3d00)!important;color:#fff!important;text-align:center;padding:24px 56px 70px;border-radius:0 0 36px 36px;font-size:16px;min-height:150px}
 body>header h1,body.plain>header h1,#info>header h1{display:block;font-size:22px;margin:0 0 8px;text-align:center}
 #psub{display:block;font-size:16px}
 #s3{position:relative;z-index:1;margin-top:-48px}
 #s3>.gh:first-of-type{display:none}
 #s3 .seg{box-shadow:0 3px 12px #0002;background:#fff}
-#s3 .seg .b:not(.light){background:#fce4ec}
-.dark #s3 .seg{background:#201c24}
+#s3 .seg .b:not(.light){background:#ffe3df}
+.dark #s3 .seg{background:#1f1f1f}
 #info>.card{margin:-48px 14px 0;position:relative}
 </style>
 <script>
@@ -626,9 +641,9 @@ body>header h1,body.plain>header h1,#info>header h1{display:block;font-size:22px
 <style>
 #bar{display:none!important}
 #load{display:none;position:relative;width:110px;height:110px;margin:20px auto 72px}
-#stop{position:absolute;top:122px;left:0;right:0;padding:8px;border-radius:10px;border:1px solid #e1306c;background:none;color:#e1306c;font-size:15px}
-#load .ring{position:absolute;inset:0;border-radius:50%;border:9px solid rgba(128,128,128,.2);border-top-color:#e1306c;border-right-color:#833ab4;animation:spin 1s linear infinite}
-#pct{display:block;text-align:center;line-height:110px;font-size:22px;font-weight:bold;color:#e1306c}
+#stop{position:absolute;top:122px;left:0;right:0;padding:8px;border-radius:10px;border:1px solid #ff0000;background:none;color:#ff0000;font-size:15px}
+#load .ring{position:absolute;inset:0;border-radius:50%;border:9px solid rgba(128,128,128,.2);border-top-color:#ff0000;border-right-color:#cc0000;animation:spin 1s linear infinite}
+#pct{display:block;text-align:center;line-height:110px;font-size:22px;font-weight:bold;color:#ff0000}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <script>
@@ -665,13 +680,13 @@ body>header h1,body.plain>header h1,#info>header h1{display:block;font-size:22px
 .row2 span{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px}
 .row2 b{width:42px;height:42px;border-radius:50%;background:#444;display:flex;align-items:center;justify-content:center}
 .appv{inset:0;background:#faf8fb;color:#222;text-align:center}
-.appv header{background:linear-gradient(135deg,#833ab4,#e1306c,#f77737);color:#fff;padding:14px;font-size:14px}
+.appv header{background:linear-gradient(135deg,#cc0000,#ff0000,#ff3d00);color:#fff;padding:14px;font-size:14px}
 .fld{margin:16px 12px 8px;border:1px solid #bbb;border-radius:10px;padding:8px;height:36px;font-size:11px;white-space:nowrap;overflow:hidden}
 .bt{margin:8px 12px;border-radius:10px;padding:9px;background:#eee}
-.bt.go{background:#e1306c;color:#fff}
-#demo .o{width:90px;height:90px;margin:30px auto 8px;border-radius:50%;border:8px solid #0001;border-top-color:#e1306c;border-right-color:#833ab4;animation:spin 1s linear infinite}
+.bt.go{background:#ff0000;color:#fff}
+#demo .o{width:90px;height:90px;margin:30px auto 8px;border-radius:50%;border:8px solid #0001;border-top-color:#ff0000;border-right-color:#cc0000;animation:spin 1s linear infinite}
 #demo .hit{position:relative}
-.hit::after{content:'';position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#fff8;border:2px solid #f77737;box-sizing:border-box;animation:tap 1.1s infinite}
+.hit::after{content:'';position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#fff8;border:2px solid #ff3d00;box-sizing:border-box;animation:tap 1.1s infinite}
 @keyframes tap{0%{transform:scale(1.7);opacity:0}50%{opacity:1}100%{transform:scale(.7);opacity:.3}}
 @keyframes up{from{transform:translateY(100%)}}
 </style>
@@ -737,10 +752,10 @@ body>header h1,body.plain>header h1,#info>header h1{display:block;font-size:22px
 </script>
 <!-- نوار شناور دانلود برنامه‌ها -->
 <style>
-#flt{display:none;position:fixed;left:12px;right:12px;bottom:90px;z-index:20;background:#201c24;color:#fff;border-radius:16px;padding:12px;font-size:13px;box-shadow:0 6px 20px #0006;touch-action:none;direction:rtl}
+#flt{display:none;position:fixed;left:12px;right:12px;bottom:90px;z-index:20;background:#1f1f1f;color:#fff;border-radius:16px;padding:12px;font-size:13px;box-shadow:0 6px 20px #0006;touch-action:none;direction:rtl}
 #flt .tr{height:8px;border-radius:4px;background:#fff3;margin:8px 0;overflow:hidden}
-#flt .fl{height:8px;width:0;background:#e1306c}
-#flt button{border:1px solid #e1306c;background:none;color:#fff;border-radius:10px;padding:6px 16px;margin-left:8px}
+#flt .fl{height:8px;width:0;background:#ff0000}
+#flt button{border:1px solid #ff0000;background:none;color:#fff;border-radius:10px;padding:6px 16px;margin-left:8px}
 </style>
 <div id="flt"><b id="fn"></b><div class="tr"><div class="fl" id="ff"></div></div><div id="fi"></div><div id="fs"></div><button id="fc"></button><button id="fo"></button></div>
 <script>
@@ -890,15 +905,15 @@ html,body,#drawer,#drawer aside{touch-action:pan-y}
 dl.nextElementSibling.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>');
 </script>
 <style>
-#hbtn{display:none;position:absolute;top:16px;left:14px;width:44px;height:44px;border:0;border-radius:14px;background:#fff;color:#c2185b;align-items:center;justify-content:center;box-shadow:0 4px 12px #0004}
+#hbtn{display:none;position:absolute;top:16px;left:14px;width:44px;height:44px;border:0;border-radius:14px;background:#fff;color:#cc0000;align-items:center;justify-content:center;box-shadow:0 4px 12px #0004}
 body.saved #hbtn{display:flex}
-.dark #hbtn{background:#201c24;color:#ff7aa8}
+.dark #hbtn{background:#1f1f1f;color:#ff8a80}
 #hlist .row{cursor:pointer}#hlist small{display:block;color:#999}
-.row .act{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:14px;background:#fce4ec;color:#c2185b;box-shadow:0 2px 6px #0002}
-.row .act.play{background:linear-gradient(135deg,#833ab4,#e1306c);color:#fff}
+.row .act{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:14px;background:#ffe3df;color:#cc0000;box-shadow:0 2px 6px #0002}
+.row .act.play{background:linear-gradient(135deg,#cc0000,#ff0000);color:#fff}
 .row .act.del{background:#fdeaea;color:#d32f2f}
-.dark .row .act:not(.play){background:#35202d}
-.mus{flex:none;width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#833ab4,#f77737)}
+.dark .row .act:not(.play){background:#2a1f1f}
+.mus{flex:none;width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#cc0000,#ff3d00)}
 </style>
 <div id="hpop" class="sheet"><div><h3>تاریخچه</h3><div id="hlist"></div><button class="b light">بستن</button></div></div>
 <script>
@@ -967,20 +982,20 @@ body.saved #hbtn{display:flex}
 #s2 .ad{margin-top:-48px}#s2 .ad.on+#files{margin-top:0}
 .ad.on{display:block}
 .adhead{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-size:12px;color:#888}
-.adhead em{font-style:normal;background:#fce4ec;color:#c2185b;border-radius:8px;padding:2px 8px}
-.adhead button{border:0;background:none;color:#c2185b;font-size:16px}
+.adhead em{font-style:normal;background:#ffe3df;color:#cc0000;border-radius:8px;padding:2px 8px}
+.adhead button{border:0;background:none;color:#cc0000;font-size:16px}
 .adview{overflow:hidden;direction:ltr}.adtrack{display:flex;transition:transform .5s}
 .adcard{flex:0 0 100%;display:flex;gap:12px;align-items:center;padding:8px 12px 12px;direction:rtl;text-align:right}
-.adpic{width:92px;height:92px;flex:none;border-radius:14px;object-fit:cover;background:#fce4ec}
+.adpic{width:92px;height:92px;flex:none;border-radius:14px;object-fit:cover;background:#ffe3df}
 .lock{display:flex;align-items:center;justify-content:center;background:#2a1f28;color:#fff;font-weight:bold;font-size:24px}
 .adcard b{display:block;font-size:14px;margin-bottom:8px}
 .adbtn{display:inline-block;border:0;border-radius:20px;background:#25d366;color:#fff;padding:8px 18px;font-weight:bold}
 .dots{display:flex;justify-content:center;gap:5px;padding:0 0 10px;direction:ltr}
-.dots i{width:7px;height:7px;border-radius:7px;background:#8886;transition:width .3s}.dots i.on{width:18px;background:#c2185b}
+.dots i{width:7px;height:7px;border-radius:7px;background:#8886;transition:width .3s}.dots i.on{width:18px;background:#cc0000}
 .addesc,.adprice{display:none}
 #adpop{display:none;position:fixed;inset:0;z-index:30;flex-direction:column;background:#fff;text-align:right}
 #adbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;box-shadow:0 1px 8px #0001}
-#adx{width:42px;height:42px;border:0;border-radius:14px;background:#fce4ec;color:#c2185b;font-size:20px}
+#adx{width:42px;height:42px;border:0;border-radius:14px;background:#ffe3df;color:#cc0000;font-size:20px}
 #adbox{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 #addock{padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 14px #0002}
 #addock:empty{display:none}#addock button{width:100%;margin:0;padding:15px;border-radius:30px;font-size:16px}
@@ -995,9 +1010,9 @@ html.adlock,html.adlock body{overflow:hidden}
 #adzoom{display:none;position:fixed;inset:0;z-index:2;background:#000}
 #adzoom>div{width:100%;height:100%;overflow:auto;display:flex;direction:ltr;overscroll-behavior:contain}
 #adzoom img{width:100%;margin:auto;flex:none}#adzoom.big img{width:250%}
-#adzoom button{position:absolute;top:14px;right:16px;width:42px;height:42px;border:0;border-radius:14px;background:#fff;color:#c2185b;font-size:20px}
+#adzoom button{position:absolute;top:14px;right:16px;width:42px;height:42px;border:0;border-radius:14px;background:#fff;color:#cc0000;font-size:20px}
 #s0 .card .b:disabled{opacity:.45}
-.dark .ad,.dark #adpop{background:#201c24;color:#eee}
+.dark .ad,.dark #adpop{background:#1f1f1f;color:#eee}
 </style>
 <div id="adpop"><div id="adbar"><b id="adtitle"></b><button id="adx" aria-label="بستن">✕</button></div><div id="adbox"></div><div id="addock"></div><div id="adzoom"><button aria-label="بستن">✕</button><div><img alt=""></div></div></div>
 <script>

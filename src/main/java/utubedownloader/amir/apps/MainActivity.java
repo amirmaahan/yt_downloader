@@ -27,16 +27,18 @@ public class MainActivity extends Activity {
     private final java.util.concurrent.ExecutorService thumbPool =
             java.util.concurrent.Executors.newSingleThreadExecutor();
     private volatile boolean appBusy, appCancelled;
+    private boolean appBrowserOpen;
+    private android.widget.Button appClose;
     private String shared;
     private final ConcurrentHashMap<String, String> thumbs = new ConcurrentHashMap<>();
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(0xFF833AB4);
+        getWindow().setStatusBarColor(0xFFCC0000);
         FrameLayout root = new FrameLayout(this);
         ui = new WebView(this);
-        ui.setBackgroundColor(0xFF0D0820);
+        ui.setBackgroundColor(0xFF0F0F0F);
         ui.getSettings().setJavaScriptEnabled(true);
         ui.getSettings().setDomStorageEnabled(true);
         ui.addJavascriptInterface(new Bridge(), "App");
@@ -69,6 +71,19 @@ public class MainActivity extends Activity {
         });
         FrameLayout page = new FrameLayout(this);
         page.addView(browser, new FrameLayout.LayoutParams(-1, -1));
+        appClose = new android.widget.Button(this);
+        appClose.setText("✕");
+        appClose.setTextColor(0xFFFFFFFF);
+        appClose.setBackgroundColor(0xCCCC0000);
+        appClose.setVisibility(8);
+        appClose.setOnClickListener(v -> closeAppBrowser());
+        int closeSize = (int) (42 * getResources().getDisplayMetrics().density);
+        int closeMargin = (int) (14 * getResources().getDisplayMetrics().density);
+        FrameLayout.LayoutParams closeParams = new FrameLayout.LayoutParams(closeSize, closeSize);
+        closeParams.gravity = android.view.Gravity.TOP | android.view.Gravity.END;
+        closeParams.topMargin = closeMargin;
+        closeParams.rightMargin = closeMargin;
+        page.addView(appClose, closeParams);
         page.addView(floatingBar(), new FrameLayout.LayoutParams(-1, -2, android.view.Gravity.BOTTOM));
         overlay.addView(page, new LinearLayout.LayoutParams(-1, 0, 1));
         overlay.setVisibility(8);
@@ -108,6 +123,11 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (overlay.getVisibility() == 0) {
+            if (appBrowserOpen) {
+                if (browser.canGoBack()) browser.goBack();
+                else closeAppBrowser();
+                return;
+            }
             if (browser.canGoBack()) browser.goBack();
             else js("goBack()");
             return;
@@ -163,7 +183,7 @@ public class MainActivity extends Activity {
         int pad = (int) (12 * getResources().getDisplayMetrics().density);
         floating = new LinearLayout(this);
         floating.setOrientation(LinearLayout.VERTICAL);
-        floating.setBackgroundColor(0xF2201C24);
+        floating.setBackgroundColor(0xF21F1F1F);
         floating.setPadding(pad, pad, pad, pad);
         floatText = new android.widget.TextView(this);
         floatText.setTextColor(0xFFFFFFFF);
@@ -176,6 +196,25 @@ public class MainActivity extends Activity {
         floating.addView(stop, new LinearLayout.LayoutParams(-2, -2));
         floating.setVisibility(8);
         return floating;
+    }
+
+    // باز کردن یک پیوند (مثلاً صفحهٔ برنامه‌های دیگر) در مرورگر داخلی برنامه
+    private void openAppBrowser(String url) {
+        runOnUiThread(() -> {
+            appBrowserOpen = true;
+            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) overlay.getLayoutParams();
+            params.bottomMargin = 0;
+            overlay.setLayoutParams(params);
+            appClose.setVisibility(0);
+            browser.loadUrl(url);
+            overlay.setVisibility(0);
+        });
+    }
+
+    private void closeAppBrowser() {
+        appBrowserOpen = false;
+        appClose.setVisibility(8);
+        overlay.setVisibility(8);
     }
 
     private final Runnable hideFloating = () -> floating.setVisibility(8);
@@ -548,7 +587,18 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void hideBrowser() {
-            runOnUiThread(() -> overlay.setVisibility(8));
+            runOnUiThread(() -> {
+                appBrowserOpen = false;
+                appClose.setVisibility(8);
+                overlay.setVisibility(8);
+            });
+        }
+
+        // باز کردن پیوند برنامه‌های دیگر (مثل اینستا دانلودر، حسابدار جیبی) در مرورگر داخلی
+        @JavascriptInterface
+        public void openUrl(String url) {
+            if (url == null || !url.startsWith("https://")) return;
+            openAppBrowser(url);
         }
 
         @JavascriptInterface
