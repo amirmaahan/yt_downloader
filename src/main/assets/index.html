@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#faf6f8;color:#444;text-align:center;padding-bottom:90px}
+header{background:linear-gradient(115deg,#833ab4,#e1306c 55%,#f77737);color:#fff;padding:24px 24px 70px;border-radius:0 0 36px 36px}
+header h1{margin:0 0 8px;font-size:22px}
+.card{background:#fff;margin:-48px 14px 16px;padding:18px;border-radius:26px;box-shadow:0 3px 12px #0002}
+input,.b{width:100%;border-radius:30px;padding:15px;font-size:16px;margin-top:12px}
+input{margin:0;border:1px solid #777;border-radius:14px}
+.b{border:0;background:#e1306c;color:#fff;font-weight:bold}
+.b.light{background:#fce4ec;color:#e1306c}
+.b:disabled{opacity:.5}
+progress{display:none;width:100%;margin-top:12px;accent-color:#e1306c}
+section{display:none}section.on{display:block}
+.pad{padding:18px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;box-shadow:0 -1px 8px #0001}
+nav button{flex:1;border:0;background:none;padding:8px 2px;font-size:11px;color:#444}
+nav i{display:block;font-style:normal;font-size:20px;border-radius:20px;margin:0 8px 4px;padding:3px}
+nav .on{color:#e1306c;font-weight:bold}nav .on i{background:#fce4ec}
+.field{display:flex;align-items:center;gap:8px;border:1px solid #777;border-radius:14px;padding:0 12px}.field input{flex:1;min-width:0;border:0;outline:0;background:none}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eee}
+.row img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#fce4ec}
+.row span{flex:1;text-align:start;font-size:13px;overflow-wrap:anywhere}
+.row button{border:0;background:#fce4ec;border-radius:50%;width:44px;height:44px;font-size:18px}
+#pop{display:none;position:fixed;inset:0;background:#0008;align-items:flex-end;z-index:9}
+#pop>div{background:#fff;width:100%;max-height:80%;overflow:auto;border-radius:26px 26px 0 0;padding:18px}
+.tabs{display:flex;gap:8px}
+#body{text-align:start;line-height:2}
+#apps{background:none;box-shadow:none;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #f3dce5;border-radius:22px;padding:16px 10px;box-shadow:0 4px 12px #0001;color:#333}
+.app b{font-size:14px}.app small{font-size:11px;color:#777;line-height:1.6;flex:1}
+.app em{font-style:normal;font-size:12px;color:#e1306c;background:#fce4ec;border-radius:20px;padding:5px 18px}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:18px;vertical-align:middle;flex:none}
+#menu{position:absolute;top:18px;right:14px;background:none;border:0}
+header{position:relative}
+#drawer{display:none;position:fixed;inset:0;background:#0007;z-index:8}
+aside{width:75%;height:100%;background:#fff;padding:24px 16px;text-align:right}
+aside h2{color:#e1306c}
+aside button{display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid #eee;padding:16px 4px;font-size:16px}
+.sheet,#tour{display:none;position:fixed;inset:0;background:#0008;align-items:flex-end;z-index:10}
+.sheet>div,#tour>div{background:#fff;width:100%;max-height:80%;overflow:auto;padding:18px;border-radius:26px 26px 0 0;line-height:2}
+#tour{background:#0003;padding-bottom:70px}#tour>div{margin:0 12px;border-radius:22px}
+textarea{width:100%;border-radius:14px;padding:12px;font-size:16px}
+.card{position:relative;z-index:1}
+body{padding-bottom:110px}
+aside{padding:0;overflow:auto;border-radius:30px 0 0 30px;background:#faf6f8}
+.top{background:linear-gradient(115deg,#833ab4,#e1306c 55%,#f77737);color:#fff;padding:36px 16px 40px;border-radius:0 0 36px 36px;text-align:center;margin-bottom:12px}
+.top h2{color:#fff;margin:0}
+aside button{display:flex;align-items:center;gap:12px;width:auto;min-width:90%;margin:10px 5%;background:#fff;border:0;border-radius:18px;box-shadow:0 3px 10px #0001}
+#info{display:none;position:fixed;inset:0;overflow:auto;background:#faf6f8;z-index:7;padding-bottom:100px;line-height:2}
+.back{position:absolute;top:18px;right:14px;border:0;background:none;color:#fff;font-size:26px}
+nav{z-index:8}
+body.dark,.dark #info,.dark aside{background:#121014;color:#eee}
+.dark .card,.dark nav,.dark .app,.dark aside button,.dark .sheet>div,.dark #tour>div,.dark #pop>div{background:#201c24;color:#eee;border-color:#3a3140}
+.dark nav button,.dark .app small{color:#ccc}
+.dark input,.dark textarea{background:#201c24;color:#eee}
+.dark .row{border-color:#3a3140}
+</style>
+</head>
+<body>
+<style>
+@font-face{font-family:Marhey;src:url(marhey.ttf)}
+#splash{position:fixed;inset:0;z-index:100;overflow:hidden;background:#0d0820;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+#splash .orb{position:absolute;width:130vw;height:130vw;border-radius:50%;animation:drift 8s ease-in-out infinite}
+#splash .logo{position:relative;width:200px;height:200px;animation:pop 1s cubic-bezier(.2,1.4,.4,1) both}
+#splash .halo{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(transparent,#a855f7,#e1306c,#f77737,transparent 85%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:spin 2.4s linear infinite}
+#splash .glass{position:absolute;inset:30px;border-radius:40px;background:#ffffff1f;border:1px solid #fff6;box-shadow:0 24px 60px #0008;display:flex;align-items:center;justify-content:center}
+#splash img{width:108px;height:108px;border-radius:26px}
+#splash h1{position:relative;margin:36px 0 6px;font-size:36px;text-shadow:0 6px 24px #000a;animation:rise .8s .4s both}
+#splash p{position:relative;margin:0;color:#e6d9ee;animation:rise .8s .65s both}
+#splash .line{position:absolute;bottom:110px;width:180px;height:4px;border-radius:4px;background:#fff3}
+#splash .line i{display:block;height:4px;border-radius:4px;background:linear-gradient(90deg,#f77737,#e1306c,#a855f7);box-shadow:0 0 14px #e1306c;animation:fill 2.2s ease-in-out both}
+#splash .dev{position:absolute;bottom:48px;font-family:Marhey,sans-serif;font-size:18px;color:#eadcf2}
+@keyframes drift{50%{transform:translate(30px,40px) scale(1.15)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes fill{from{width:0}to{width:100%}}
+</style>
+<div id="splash">
+<div class="orb" style="top:-45vw;left:-45vw;background:radial-gradient(circle,#8b2fd0,transparent 68%)"></div>
+<div class="orb" style="top:25vh;left:5vw;background:radial-gradient(circle,#e1306c99,transparent 68%)"></div>
+<div class="orb" style="bottom:-45vw;left:-35vw;background:radial-gradient(circle,#f7773788,transparent 68%)"></div>
+<div class="logo"><div class="halo"></div><div class="glass"></div></div>
+<h1>یوتیوب دانلودر</h1><p>ویدیو و صدا، ساده و سریع</p>
+<div class="line"><i></i></div>
+<div class="dev">توسعه‌دهنده : امیر احمدی</div>
+</div>
+<script>
+(function(){
+  const s=document.getElementById('splash');
+  if(window.App&&App.icon){ const i=new Image(); i.src=App.icon(); s.querySelector('.glass').append(i); }
+  setTimeout(()=>{ s.style.opacity=0; setTimeout(()=>s.remove(),500); },2400);
+})();
+</script>
+<header><button id="menu" onclick="drawer(true)" aria-label="منو"><svg viewBox="0 0 24 24" width="28" height="28" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1>یوتیوب دانلودر</h1>پیوند ویدیوی یک ویدیو یا Shorts را جای‌گذاری کنید تا در گوشی ذخیره شود.</header>
+
+<section id="s0" class="on">
+  <div class="card">
+    <div class="field"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M10 7H7a5 5 0 000 10h3M14 7h3a5 5 0 010 10h-3M8 12h8"/></svg><input id="url" oninput="setUrl(this.value)" placeholder="پیوند YouTube"><button id="clr" onclick="setUrl('')" aria-label="پاک کردن" style="display:none;border:0;background:none;color:inherit;font-size:20px;padding:8px">✕</button></div>
+    <button class="b light" onclick="App.paste()">جای‌گذاری پیوند <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M9 5H6v16h12V5h-3M9 3h6v4H9z"/></svg></button>
+    <button class="b" id="dl" onclick="App.download(url.value)" disabled>دانلود <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M12 3v12m-5-5l5 5 5-5M4 16v4h16v-4"/></svg></button>
+    <progress id="bar" max="100" value="0"></progress>
+    <div id="msg">در حال آماده‌سازی…</div>
+  </div>
+  <div class="pad">
+    <p><b style="color:#f60">گزینه ۱:</b> در یوتیوب «اشتراک‌گذاری» و سپس «یوتیوب دانلودر» را بزنید.</p>
+    <p><b style="color:#f60">گزینه ۲:</b> «کپی پیوند» را بزنید و به اینجا برگردید.</p>
+  </div>
+</section>
+
+<section id="s1"><div class="card"><p>Shorts را باز کنید و دکمهٔ دانلود پایین صفحه را بزنید.</p><button class="b" onclick="tab(1)">باز کردن YouTube</button></div></section>
+<section id="s2"><div class="card" id="files"></div></section>
+<section id="s3"><div class="card">
+<h3>زبان</h3><div class="tabs"><button class="b lang" data-l="fa" onclick="setLang('fa')">دری</button><button class="b lang light" data-l="ps" onclick="setLang('ps')">پښتو</button></div>
+<h3>نحوه استفاده</h3><button class="b" onclick="tour(0)">شروع تور راهنما</button>
+<h3>محل ذخیره</h3><p dir="ltr">Download/YouTubeDownloader</p>
+<h3>موتور دانلود</h3><button class="b" onclick="upd.textContent='در حال به‌روزرسانی…';App.update()">به‌روزرسانی موتور دانلود</button><div id="upd"></div>
+<h3>ظاهر</h3><button class="b light" onclick="dark(!document.body.classList.contains('dark'))">حالت تاریک / روشن</button>
+<h3>برنامه</h3><button class="b light" onclick="App.share('https://myappkhana.com/fa')">اشتراک‌گذاری برنامه</button>
+
+<p>نسخهٔ برنامه: ۱</p></div></section>
+<section id="s4"><div class="card" id="apps"></div></section>
+
+<nav>
+  <button class="on" onclick="tab(0)"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M10 7H7a5 5 0 000 10h3M14 7h3a5 5 0 010 10h-3M8 12h8"/></svg></i>پیوند</button>
+  <button onclick="tab(1)"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i>مرورگر</button>
+  <button onclick="tab(2)"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M12 3v12m-5-5l5 5 5-5M4 16v4h16v-4"/></svg></i>ذخیره‌شده‌ها</button>
+  <button onclick="tab(3)"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></i>تنظیمات</button>
+  <button onclick="tab(4)"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></i>برنامه‌های دیگر</button>
+</nav>
+
+<div id="drawer" onclick="if(event.target===this)drawer(false)"><aside><div class="top"><h2>یوتیوب دانلودر</h2></div>
+<button onclick="drawer(false);tab(3)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M7 14v6"/></svg><span>تنظیمات</span></button>
+<button onclick="page('contact')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z"/></svg><span>ارتباط با ما</span></button>
+<button onclick="page('about')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v6M12 7v.1M3 12a9 9 0 1018 0 9 9 0 10-18 0"/></svg><span>درباره برنامه</span></button>
+<button onclick="page('feed')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span>ارسال بازخورد/نظر</span></button>
+<button onclick="drawer(false);App.share('https://myappkhana.com/fa')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg><span>اشتراک‌گذاری برنامه</span></button>
+</aside></div>
+
+<div id="info">
+<header><button class="back" onclick="info.style.display='none'">➜</button><h1 id="ptitle"></h1></header>
+<div class="card">
+<div id="contact"><p dir="ltr">0790811319</p>
+<button class="b" style="background:#25d366" onclick="App.link('https://wa.me/93790811319')"></button>
+<button class="b" style="background:#229ed9" onclick="App.link('https://t.me/+93790811319')"></button>
+<button class="b" style="background:#f77737" onclick="App.link('sms:+93790811319')"></button></div>
+<div id="about"><p>«یوتیوب دانلودر» راهی ساده و سریع برای ذخیرهٔ ویدیوهای معمولی و Shorts یوتیوب روی گوشی شماست. پیوند را کپی کنید، برنامه را باز کنید و دکمهٔ دانلود را بزنید.</p><p><b>توسعه‌دهنده و برنامه‌نویس: امیر احمدی</b></p></div>
+<div id="feed"><textarea id="note" rows="4" placeholder="نظر خود را بنویسید"></textarea><button class="b" onclick="if(note.value.trim())App.link('https://wa.me/93790811319?text='+encodeURIComponent(note.value))">ارسال در واتساپ</button></div>
+<button class="b light" onclick="info.style.display='none'">بستن</button>
+</div></div>
+
+<div id="tour"><div><h3 id="tt"></h3><button class="b" onclick="tour(step+1)">بعدی</button><button class="b light" onclick="tour(9)">بستن</button></div></div>
+
+<div id="pop" onclick="if(event.target===this)this.style.display='none'"><div>
+  <h2 id="title"></h2>
+  <div class="tabs"><button class="b" id="t0" onclick="showPart(0)">جزئیات</button><button class="b light" id="t1" onclick="showPart(1)">دانلود</button></div>
+  <div id="body"></div>
+  <button class="b light" onclick="pop.style.display='none'">بستن</button>
+</div></div>
+<script>
+function dark(on){
+  document.body.classList.toggle('dark',on);
+  try{ localStorage.setItem('dark',on?'1':''); }catch(e){}
+}
+try{ if(localStorage.getItem('dark')) dark(true); }catch(e){}
+function drawer(open){ document.getElementById('drawer').style.display=open?'block':'none'; }
+function page(id){
+  ptitle.textContent={contact:'ارتباط با ما',about:'درباره برنامه',feed:'ارسال بازخورد/نظر'}[id];
+  drawer(false); info.style.display='flex';
+  ['contact','about','feed'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');
+}
+const icons=[
+ ['واتساپ','<path d="M4 20l1.500-4A8 8 0 118 18.500zM9 9c0 3 3 6 6 6l1-2-2-1-1 1-2-2 1-1-1-2z"/>'],
+ ['تلگرام','<path d="M3 11l18-7-3 16-6-4-3 3v-5l8-7-11 6z"/>'],
+ ['پیامک','<path d="M4 4h16v12H9l-5 4zM8 9h8M8 12h5"/>']];
+document.querySelectorAll('#contact .b').forEach((b,i)=>{
+  b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" style="vertical-align:middle">'+icons[i][1]+'</svg> '+icons[i][0];
+});
+const steps=[[0,'۱. در یوتیوب پیوند ویدیو یا Shorts را کپی کنید.'],[0,'۲. «جای‌گذاری پیوند» را بزنید.'],[0,'۳. دکمهٔ «دانلود» را بزنید.'],[1,'۴. یا از مرورگر داخلی Shorts را باز و دانلود کنید.'],[2,'۵. ویدیوها در «ذخیره‌شده‌ها» دیده می‌شوند.']];
+let step=0, current_lang='fa';
+function tour(n){
+  const box=document.getElementById('tour'); step=n;
+  if(n>=steps.length){ box.style.display='none'; return; }
+  if(window.App||steps[n][0]!==2) tab(steps[n][0]);
+  tt.textContent=steps[n][1];
+  box.style.display='flex';
+}
+const ps=new Map([
+['موتور دانلود','د ډاونلوډ انجن'],
+['به‌روزرسانی موتور دانلود','د ډاونلوډ انجن تازه کول'],
+['در حال به‌روزرسانی…','تازه کېږي…'],
+['موتور دانلود به‌روز است ✓','د ډاونلوډ انجن تازه دی ✓'],
+['به‌روزرسانی نشد. انترنت را بررسی کنید.','تازه نه شو. انټرنټ وګورئ.'],
+['ظاهر','بڼه'],
+['حالت تاریک / روشن','تیاره / روښانه بڼه'],
+['برنامه','اپ'],
+['اشتراک‌گذاری برنامه','اپ شریک کړئ'],
+['بررسی نسخهٔ جدید','نوې نسخه وګورئ'],
+['یوتیوب دانلودر','یوټیوب ډاونلوډر'],
+['پیوند ویدیوی یک ویدیو یا Shorts را جای\u200cگذاری کنید تا در گوشی ذخیره شود.','د پوسټ یا Shorts د ویډیو لینک پېسټ کړئ چې په موبایل کې خوندي شي.'],
+['پیوند YouTube','د YouTube لینک'],
+['جای\u200cگذاری پیوند','لینک پېسټ کړئ'],
+['دانلود','ډاونلوډ'],
+['در حال آماده\u200cسازی…','چمتو کېږي…'],
+['آماده است.','چمتو دی.'],
+['در حال دانلود…','ډاونلوډ کېږي…'],
+['ذخیره شد ✓','خوندي شو ✓'],
+['کمی صبر کنید.','لږ صبر وکړئ.'],
+['لینک درست یوتیوب را وارد کنید.','د یوټیوب سم لینک ولیکئ.'],
+['گزینه ۱:','لومړۍ لاره:'],
+['در یوتیوب «اشتراک\u200cگذاری» و سپس «یوتیوب دانلودر» را بزنید.','په یوټیوب کې «شریکول» او بیا «یوټیوب ډاونلوډر» ووهئ.'],
+['گزینه ۲:','دوهمه لاره:'],
+['«کپی پیوند» را بزنید و به اینجا برگردید.','«لینک کاپي کړئ» ووهئ او دلته راستانه شئ.'],
+['Shorts را باز کنید و دکمهٔ دانلود پایین صفحه را بزنید.','Shorts پرانیزئ او لاندې د ډاونلوډ تڼۍ ووهئ.'],
+['باز کردن YouTube','YouTube پرانیزئ'],
+['هنوز ویدیویی ذخیره نشده است.','تر اوسه هېڅ ویډیو نه ده خوندي شوې.'],
+['پیوند','لینک'],
+['مرورگر','براوزر'],
+['ذخیره\u200cشده\u200cها','خوندي شوي'],
+['تنظیمات','تنظیمات'],
+['برنامه\u200cهای دیگر','نور اپونه'],
+['ارتباط با ما','موږ سره اړیکه'],
+['درباره برنامه','د اپ په اړه'],
+['ارسال بازخورد/نظر','نظر ولیږئ'],
+['زبان','ژبه'],
+['نحوه استفاده','د کارولو طریقه'],
+['شروع تور راهنما','لارښود پیل کړئ'],
+['محل ذخیره','د خوندي کولو ځای'],
+['نسخه ۱','نسخه ۱'],
+['بستن','بندول'],
+['بعدی','بل'],
+['مشاهده','کتل'],
+['جزئیات','تفصیل'],
+['فایل APK در مرورگر گوشی دانلود می\u200cشود.','د APK فایل د موبایل په براوزر کې ډاونلوډ کېږي.'],
+['واتساپ','واټساپ'],
+['تلگرام','ټیلیګرام'],
+['پیامک','ایس ایم ایس'],
+['ارسال در واتساپ','په واټساپ یې ولیږئ'],
+['نظر خود را بنویسید','خپل نظر ولیکئ'],
+
+['توسعه\u200cدهنده و برنامه\u200cنویس: امیر احمدی','جوړوونکی او پروګرامر: امیر احمدي'],
+['۱. در یوتیوب پیوند ویدیو یا Shorts را کپی کنید.','۱. په یوټیوب کې د ویډیو یا Shorts لینک کاپي کړئ.'],
+['۲. «جای\u200cگذاری پیوند» را بزنید.','۲. «لینک پېسټ کړئ» ووهئ.'],
+['۳. دکمهٔ «دانلود» را بزنید.','۳. د «ډاونلوډ» تڼۍ ووهئ.'],
+['۴. یا از مرورگر داخلی Shorts را باز و دانلود کنید.','۴. یا په دننني براوزر کې Shorts پرانیزئ او ډاونلوډ یې کړئ.'],
+['۵. ویدیوها در «ذخیره\u200cشده\u200cها» دیده می\u200cشوند.','۵. ویډیوګانې په «خوندي شوي» کې ښکاري.'],
+['فروشگاه آنلاین پارمیس','د پارمیس آنلاین پلورنځی'],
+['فروشگاه محرمانه','محرم پلورنځی'],
+['دستیار سیم\u200cکارت','د سیم کارت مرستیال'],
+['ذهن برتر','غوره ذهن'],
+['راه بلد افغانستان','د افغانستان لارښود'],
+['نرخ\u200cنامه','نرخنامه'],
+['بهداشتی، زیبایی و لباس خواب','روغتیايي، ښکلا او د خوب جامې'],
+['ویژهٔ بزرگسالان (۱۸+)','د لویانو لپاره (۱۸+)'],
+['فعال\u200cسازی بسته\u200cهای مخابراتی افغانستان','د افغانستان مخابراتي بنډلونه فعالول'],
+['برنامهٔ تقویت ذهن','د ذهن پیاوړتیا اپ'],
+['نقشهٔ تعاملی افغانستان','د افغانستان متقابله نقشه'],
+['نرخ اسعار','د اسعارو نرخ'],
+['لوازم بهداشتی و زیبایی','روغتیايي او د ښکلا توکي'],
+['لوازم زناشویی','د مېړه او ماینې توکي'],
+['لباس خواب','د خوب جامې'],
+['ارسال درب منزل','تر کوره رسول'],
+['ارسال سریع در هرات','په هرات کې چټک رسول'],
+['فروشگاه مخصوص بزرگسالان','یوازې د لویانو پلورنځی'],
+['محصولات زناشویی و محرمانه','د مېړه او ماینې محرم توکي'],
+['لوازم بهداشتی','روغتیايي توکي'],
+['افغان بی\u200cسیم (AWCC)','افغان بېسیم (AWCC)'],
+['روشن','روشن'],
+['اتوما (MTN سابق)','اتوما (پخوانی MTN)'],
+['اتصالات','اتصالات'],
+['سلام','سلام'],
+['بسته\u200cهای تماس، انترنت و پیام','د زنګ، انټرنټ او پیغام بنډلونه'],
+['سرگرمی و تمرین برای ذهن','د ذهن لپاره ساتېري او تمرین'],
+['جایزهٔ روزانه','ورځنۍ جایزه'],
+['امکان افزودن عکس خودتان','د خپل عکس اضافه کول'],
+['ولایت\u200cها و جاهای دیدنی','ولایتونه او د لیدو ځایونه'],
+['خدمات مانند تانک تیل','خدمات لکه د تېلو ټانک'],
+['مسیریابی، فاصله و زمان رسیدن','لاره، واټن او د رسېدو وخت'],
+['آب\u200cوهوا و اوقات نماز','هوا او د لمانځه وختونه'],
+['قبله\u200cنما و اشتراک موقعیت','قبله نما او د موقعیت شریکول'],
+['نرخ اسعار از سرای شهزاده','د سرای شهزاده د اسعارو نرخ'],
+['ماشین\u200cحساب خرید و فروش','د پېر او پلور ماشین حساب'],
+['نشانگر تغییر قیمت','د بیې د بدلون نښه'],
+['نمودار تاریخچهٔ نرخ','د نرخ د تاریخچې ګراف']]);
+const prefixes=[['دانلود نشد: ','ډاونلوډ ونه شو: '],['خطا در آماده‌سازی: ','د چمتو کولو ستونزه: '],['دانلود ','ډاونلوډ ']];
+function tr(text){
+  const k=text.trim();
+  if(ps.has(k)) return text.replace(k,ps.get(k));
+  for(const [a,b] of prefixes) if(k.startsWith(a)) return text.replace(a,b)
+    .replace(k.slice(a.length),ps.get(k.slice(a.length))||k.slice(a.length));
+  return text;
+}
+function apply(node){
+  if(node.nodeType===3){
+    if(node.parentNode && node.parentNode.tagName==='SCRIPT') return;
+    if(node.textContent!==node.shown) node.orig=node.textContent;
+    node.shown=current_lang==='ps'?tr(node.orig):node.orig;
+    if(node.textContent!==node.shown) node.textContent=node.shown;
+  } else {
+    if(node.placeholder!==undefined && node.placeholder){
+      node.orig=node.orig||node.placeholder;
+      node.placeholder=current_lang==='ps'?tr(node.orig):node.orig;
+    }
+    node.childNodes.forEach(apply);
+  }
+}
+function setLang(code){
+  current_lang=code; apply(document.body);
+  document.querySelectorAll('.lang').forEach(b=>b.className='b lang'+(b.dataset.l===code?'':' light'));
+  try{ localStorage.setItem('lang',code); }catch(e){}
+}
+window.addEventListener('load',()=>{
+  new MutationObserver(list=>list.forEach(m=>{
+    if(m.type==='characterData') apply(m.target); else m.addedNodes.forEach(apply);
+  })).observe(document.body,{subtree:true,childList:true,characterData:true});
+  let saved='fa'; try{ saved=localStorage.getItem('lang')||'fa'; }catch(e){}
+  setLang(saved);
+});
+let current;
+function detail(a){ current=a; title.textContent=''; title.append(svg(a.icon),' '+a.name); pop.style.display='flex'; showPart(0); }
+function showPart(n){
+  t0.className=n?'b light':'b'; t1.className=n?'b':'b light';
+  body.textContent='';
+  const p=document.createElement('p');
+  p.textContent=n?'فایل APK در پوشهٔ Downloads ذخیره می‌شود.':current.short;
+  body.append(p);
+  if(n) add(body,'دانلود '+current.name,()=>{ pop.style.display='none'; appStart(current.file,current.name); });
+  else current.info.forEach(x=>{ const d=document.createElement('div'); d.textContent='✓ '+x; body.append(d); });
+}
+let badLink=false;
+function setUrl(u){
+  const pasted=url.value!==u;
+  if(pasted) url.value=u;
+  u=u.trim();
+  clr.style.display=u?'block':'none';
+  const ok=/^https:\/\/((www|m|music)\.)?(youtube\.com\/(watch\?|shorts\/|live\/)|youtu\.be\/)\S+/.test(u);
+  if(!ok){
+    if(u && pasted){ badLink=true; msg.textContent='لینک درست یوتیوب را وارد کنید.'; }
+    else if(!u && badLink){ badLink=false; msg.textContent=dl.disabled?'':'آماده است.'; }
+    return;
+  }
+  if(badLink){ badLink=false; msg.textContent=dl.disabled?'':'آماده است.'; }
+}
+// برنامه‌های دیگر خودتان را اینجا بنویسید
+const myApps = [
+ {icon:'bag',name:'فروشگاه آنلاین پارمیس',file:'parmis',short:'بهداشتی، زیبایی و لباس خواب',
+  info:['لوازم بهداشتی و زیبایی','لوازم زناشویی','لباس خواب','ارسال درب منزل','ارسال سریع در هرات']},
+ {icon:'lock',name:'فروشگاه محرمانه',file:'mahramana',short:'ویژهٔ بزرگسالان (۱۸+)',
+  info:['فروشگاه مخصوص بزرگسالان','محصولات زناشویی و محرمانه','لوازم بهداشتی','لباس خواب']},
+ {icon:'sim',name:'دستیار سیم‌کارت',file:'simasistant',short:'فعال‌سازی بسته‌های مخابراتی افغانستان',
+  info:['افغان بی‌سیم (AWCC)','روشن','اتوما (MTN سابق)','اتصالات','سلام','بسته‌های تماس، انترنت و پیام']},
+ {icon:'brain',name:'ذهن برتر',file:'zehnbartar',short:'برنامهٔ تقویت ذهن',
+  info:['سرگرمی و تمرین برای ذهن','جایزهٔ روزانه','امکان افزودن عکس خودتان']},
+ {icon:'pin',name:'راه بلد افغانستان',file:'rahblad',short:'نقشهٔ تعاملی افغانستان',
+  info:['ولایت‌ها و جاهای دیدنی','خدمات مانند تانک تیل','مسیریابی، فاصله و زمان رسیدن','آب‌وهوا و اوقات نماز','قبله‌نما و اشتراک موقعیت']},
+ {icon:'money',name:'نرخ‌نامه',file:'nerkhnameh',short:'نرخ اسعار',
+  info:['نرخ اسعار از سرای شهزاده','ماشین‌حساب خرید و فروش','نشانگر تغییر قیمت','نمودار تاریخچهٔ نرخ']},
+];
+const paths={
+ bag:'<path d="M5 8h14l-1 13H6zM9 10V6a3 3 0 016 0v4"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/>',
+ sim:'<path d="M6 3h8l4 4v14H6zM9 11h6v6H9zM12 11v6"/>',
+ brain:'<path d="M9 18h6M10 21h4M8 14a6 6 0 118 0c-1 1-1 2-1 2H9s0-1-1-2z"/>',
+ pin:'<path d="M12 21s7-6.5 7-12a7 7 0 00-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>',
+ money:'<path d="M4 8h15l-4-4M20 16H5l4 4"/>'
+};
+const colors={bag:'#e1306c,#f77737',lock:'#833ab4,#e1306c',sim:'#1565c0,#26c6da',brain:'#6a1b9a,#7e57c2',pin:'#00796b,#43a047',money:'#ef6c00,#f9a825'};
+function svg(k){
+  const s=document.createElement('span'); s.className='ico';
+  s.style.background='linear-gradient(135deg,'+colors[k]+')';
+  s.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+paths[k]+'</svg>';
+  return s;
+}
+function add(box, text, action){
+  const b=document.createElement('button');
+  b.className='b light'; b.textContent=text; b.onclick=action; box.append(b);
+}
+function tab(n){
+  document.getElementById('info').style.display='none';
+  document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('on',i==n));
+  document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i==n));
+  if(n==2){
+    files.textContent='';
+    const list=JSON.parse(App.files());
+    if(!list.length) files.textContent='هنوز ویدیویی ذخیره نشده است.';
+    list.forEach(f=>{
+      const row=document.createElement('div'); row.className='row';
+      const img=document.createElement('img'); if(f.img) img.src=f.img; img.dataset.n=f.name;
+      const t=document.createElement('span'); t.textContent=f.name;
+      const b=document.createElement('button'); b.textContent='▶️';
+      row.append(img,t,b);
+      [['📤','اشتراک‌گذاری',()=>App.shareFile(f.name)],['🗑️','حذف',()=>App.remove(f.name,current_lang==='ps')]].forEach(([icon,label,act])=>{
+        const x=document.createElement('button'); x.textContent=icon; x.setAttribute('aria-label',label);
+        x.onclick=e=>{ e.stopPropagation(); act(); }; row.append(x);
+      });
+      row.onclick=()=>App.open(f.name); files.append(row);
+    });
+  }
+  if(n==4){
+    apps.textContent=myApps.length?'':'به‌زودی…';
+    myApps.forEach(a=>{
+      const c=document.createElement('button'); c.className='app';
+      const n=document.createElement('b'); n.textContent=a.name;
+      const d=document.createElement('small'); d.textContent=a.short;
+      const m=document.createElement('em'); m.textContent='مشاهده';
+      c.append(svg(a.icon),n,d,m); c.onclick=()=>detail(a); apps.append(c);
+    });
+  }
+}
+</script>
+<!-- طرح ۱ : شروع -->
+<style>
+body.plain{background:#f5f2f7}
+body.plain>header{background:none;color:#262129;padding:18px 60px 0 18px;border-radius:0;min-height:58px}
+body.plain>header{font-size:0}body.plain>header h1{display:none}
+body.plain #menu svg{stroke:#c2185b}
+.ttl{margin:4px 22px 10px;font-size:28px;text-align:right}
+#s3{padding:0 14px;text-align:right}#s3 .ttl{margin:4px 8px 10px}
+.gh{margin:14px 8px 6px;font-size:13px;color:#66606b}
+.grp{background:#fff;border-radius:18px;overflow:hidden}
+.r{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 14px;border:0;border-bottom:1px solid #f0ecf2;background:none;color:inherit;font-size:15px;text-align:right}
+.r i{width:38px;height:38px;flex:none;border-radius:12px;background:#fce4ec;display:flex;align-items:center;justify-content:center}
+.r span{flex:1}.r b{display:block}.r small{display:block;font-size:12px;color:#66606b}
+.r em{font-style:normal;color:#999;font-size:22px}
+.r .sw{width:42px;height:24px;border-radius:20px;background:#ccc;padding:3px;display:flex}
+.sw:before{content:"";width:18px;height:18px;border-radius:50%;background:#fff}
+.dark .sw{background:#c2185b;justify-content:flex-end}
+.seg{display:flex;gap:6px;padding:5px;background:#e9e4ec;border-radius:16px}
+.seg .b{margin:0;padding:11px;border-radius:12px;background:#fff;color:#c2185b}
+.seg .b.light{background:none;color:#55505a}
+#upd{margin:8px;font-size:13px;text-align:center}
+body.dark.plain{background:#121014}
+.dark.plain>header{background:none;color:#eee}
+.dark .grp{background:#201c24}.dark .r{border-color:#3a3140}
+.dark .gh,.dark .r small{color:#aaa3b2}
+.dark .seg{background:#201c24}.dark .seg .b{background:#35202d;color:#ff7aa8}
+.dark .seg .b.light{background:none;color:#ccc}
+</style>
+<script>
+(function(){
+  [['بیشتر','نور'],['حالت تاریک','تیاره بڼه'],['تور راهنما','لارښود'],
+   ['طرز استفادهٔ برنامه','د اپ د کارولو طریقه'],['به‌روزرسانی','تازه کول'],
+   ['برای دوستان بفرستید','ملګرو ته یې ولیږئ'],['نسخهٔ جدید','نوې نسخه'],
+   ['نسخهٔ فعلی: ۱','اوسنۍ نسخه: ۱']].forEach(x=>ps.set(x[0],x[1]));
+
+  function row(path,title,sub,click,end){
+    return '<button class="r" onclick="'+click+'"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg></i><span><b>'+title+'</b><small>'+sub+'</small></span>'+(end||'<em>‹</em>')+'</button>';
+  }
+  document.getElementById('s3').innerHTML=
+   '<h1 class="ttl">تنظیمات</h1>'+
+   '<h2 class="gh">زبان</h2><div class="seg"><button class="b lang" data-l="fa" onclick="setLang(\'fa\')">دری</button><button class="b lang light" data-l="ps" onclick="setLang(\'ps\')">پښتو</button></div>'+
+   '<h2 class="gh">برنامه</h2><div class="grp">'+
+   row('M20 14A8 8 0 1110 4a7 7 0 0010 10z','حالت تاریک','ظاهر',"dark(!document.body.classList.contains('dark'))",'<span class="sw" style="flex:none"></span>')+
+   row('M9 9a3 3 0 116 0c0 2-3 2-3 5M12 18v.1','تور راهنما','طرز استفادهٔ برنامه','tour(0)')+
+   row('M3 6h6l2 2h10v11H3z','محل ذخیره','Download/YouTubeDownloader','tab(2)')+
+   '</div><h2 class="gh">بیشتر</h2><div class="grp">'+
+   row('M20 11a8 8 0 10-2 6M20 4v7h-7','موتور دانلود','به‌روزرسانی',"upd.textContent='در حال به‌روزرسانی…';App.update()")+
+   row('M12 15V3M7 8l5-5 5 5M4 14v6h16v-6','اشتراک‌گذاری برنامه','برای دوستان بفرستید',"App.share('https://myappkhana.com/fa')")+
+    row('M12 3v12M7 10l5 5 5-5M4 20h16','نسخهٔ برنامه','۱','','<em></em>')+
+   '</div><div id="upd"></div>';
+
+  const oldTab=tab;
+  tab=function(n){ oldTab(n); document.body.classList.toggle('plain',n==3); };
+})();
+</script>
+<!-- طرح ۱ : پایان -->
+<!-- طرح B : ارتباط، درباره، بازخورد -->
+<style>
+#info{flex-direction:column;background:#f5f2f7;line-height:1.8}
+#info>header{flex:none;background:linear-gradient(120deg,#6a1b9a,#c2185b);color:#fff;text-align:right;padding:70px 20px 48px;border-radius:0 0 32px 32px}
+#info h1{font-size:26px;margin:0}#psub{font-size:13px}
+#info .back{top:16px;width:44px;height:44px;border-radius:14px;background:#fff;color:#c2185b;font-size:22px}
+#info>.card{background:none;box-shadow:none;margin:-30px 14px 0;padding:0}
+#info>.card>.b{display:none}
+.bx{background:#fff;border-radius:20px;padding:18px;margin-bottom:12px;text-align:right}
+.soc{display:flex;justify-content:space-around;padding:30px 8px;text-align:center}
+.soc button{border:0;background:none;color:inherit;font-weight:bold;font-size:13px;padding:0}
+.soc i{width:68px;height:68px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.soc img,.soc svg{width:36px;height:36px}.soc img{filter:brightness(0) invert(1)}
+.chips{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.chips button{border:0;border-radius:30px;padding:11px 18px;background:#fff;color:#a3134a}
+.chips button.sel{background:#c2185b;color:#fff}
+#feed textarea{border:1px solid #d8d0dc;background:#fff;border-radius:18px}
+#feed .b{border-radius:18px;background:#c2185b}
+.dark #info{background:#121014}.dark #info>.card{background:none}
+.dark .bx,.dark .chips button:not(.sel),.dark #feed textarea{background:#201c24;color:#eee}
+</style>
+<script>
+(function(){
+  [['هر وقت خواستید پیام بدهید','هر وخت مو چې خوښه وه پیغام راولیږئ'],['نسخهٔ ۱','نسخه ۱'],
+   ['نظر شما برای ما مهم است','ستاسو نظر موږ ته مهم دی'],
+    ['«یوتیوب دانلودر» راهی ساده و سریع برای ذخیرهٔ ویدیوهای معمولی و Shorts یوتیوب روی گوشی شماست. پیوند را کپی کنید، برنامه را باز کنید و دکمهٔ دانلود را بزنید.','«یوټیوب ډاونلوډر» ستاسو په موبایل کې د یوټیوب د ویډیو او Shorts ویډیوګانو د خوندي کولو ساده او چټکه لار ده. لینک کاپي کړئ، اپ پرانیزئ او د ډاونلوډ تڼۍ ووهئ.'],['✓ دانلود ویدیو یا فقط صدا','✓ ویډیو یا یوازې غږ ډاونلوډ'],['✓ قرار گرفتن خودکار پیوند کپی\u200cشده','✓ د کاپي شوي لینک اتومات ځای پر ځای کول'],['نسخهٔ برنامه','د اپ نسخه'],
+   ['✓ مرورگر داخلی','✓ دننی براوزر'],['✓ فهرست ذخیره\u200cشده\u200cها','✓ د خوندي شویو لړلیک'],
+   ['توسعه\u200cدهنده و برنامه\u200cنویس','جوړوونکی او پروګرامر'],['امیر احمدی','امیر احمدي'],
+   ['پیشنهاد','وړاندیز'],['مشکل','ستونزه'],['تشکر','مننه']].forEach(x=>ps.set(x[0],x[1]));
+  const $=id=>document.getElementById(id);
+
+  function soc(name,color,icon,link){
+    return '<button onclick="App.link(\''+link+'\')"><i style="background:'+color+'">'+icon+'</i>'+name+'</button>';
+  }
+  // فایل‌های whatsapp.svg و telegram.svg کنار index.html (در assets)؛ اگر نبودند آیکن ساده نشان داده می‌شود
+  const plane='<svg viewBox="0 0 24 24" fill="#fff"><path d="M2 11l20-8-4 18-6-4-3 3v-5l9-8-11 7z"/></svg>';
+  const phone='<svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l4 1 1 5-3 2c1 2 3 4 5 5l2-3 5 1 1 4-3 3C10 21 3 14 3 6z"/></svg>';
+  $('contact').innerHTML='<div class="bx soc">'+
+    soc('واتساپ','#25d366','<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>','https://wa.me/93790811319')+
+    soc('تلگرام','#fff','<svg class="full" viewBox="0 0 24 24" fill="#26a5e4"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>','https://t.me/+93790811319')+
+    soc('پیامک','#f77737','<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/><g fill="#f77737"><circle cx="7.5" cy="10.5" r="1.4"/><circle cx="12" cy="10.5" r="1.4"/><circle cx="16.5" cy="10.5" r="1.4"/></g></svg>','sms:+93790811319')+
+    '</div>';
+
+  $('contact').querySelectorAll('img').forEach((m,i)=>{ const f=()=>{ m.outerHTML=[phone,plane][i]; }; m.onerror=f; if(m.complete&&!m.naturalWidth) f(); });
+
+  $('about').innerHTML='<div class="bx">«یوتیوب دانلودر» راهی ساده و سریع برای ذخیرهٔ ویدیوهای معمولی و Shorts یوتیوب روی گوشی شماست. پیوند را کپی کنید، برنامه را باز کنید و دکمهٔ دانلود را بزنید.</div>'+
+    '<div class="bx"><div>✓ دانلود ویدیو یا فقط صدا</div><div>✓ قرار گرفتن خودکار پیوند کپی‌شده</div><div>✓ مرورگر داخلی</div><div>✓ فهرست ذخیره‌شده‌ها</div></div>'+
+    '<div class="bx"><div>توسعه‌دهنده و برنامه‌نویس</div><b>امیر احمدی</b></div>';
+
+  let kind='';
+  const chips=document.createElement('div'); chips.className='chips';
+  ['پیشنهاد','مشکل','تشکر'].forEach(t=>{
+    const b=document.createElement('button'); b.textContent=t;
+    b.onclick=()=>{ kind=kind===t?'':t; [...chips.children].forEach(c=>c.classList.toggle('sel',c===b&&kind===t)); };
+    chips.append(b);
+  });
+  $('feed').prepend(chips);
+  $('feed').querySelector('.b').onclick=()=>{
+    const text=$('note').value.trim();
+    if(text) App.link('https://wa.me/93790811319?text='+encodeURIComponent((kind?kind+': ':'')+text));
+  };
+
+  const sub=document.createElement('span'); sub.id='psub'; $('ptitle').after(sub);
+  const oldPage=page;
+  page=function(id){ oldPage(id); sub.textContent={contact:'هر وقت خواستید پیام بدهید',about:'نسخهٔ ۱',feed:'نظر شما برای ما مهم است'}[id]; };
+})();
+</script>
+<style>nav button:nth-child(4){display:none}</style>
+<!-- دکمهٔ بازگشت تنظیمات -->
+<style>
+#sback{display:none;position:absolute;top:16px;right:14px;width:44px;height:44px;border:0;border-radius:14px;background:#fff;color:#c2185b;font-size:22px}
+body.plain #sback{display:block}body.plain #menu{display:none}
+.dark #sback{background:#201c24;color:#ff7aa8}
+</style>
+<script>
+(function(){
+  const b=document.createElement('button'); b.id='sback'; b.textContent='➜';
+  b.setAttribute('aria-label','بازگشت');
+  let from=0;
+  const oldTab=tab;
+  tab=function(n){
+    const now=[...document.querySelectorAll('section')].findIndex(s=>s.classList.contains('on'));
+    if(n==3&&now!=3) from=now;
+    oldTab(n);
+  };
+  b.onclick=()=>tab(from);
+  document.querySelector('body>header').append(b);
+})();
+</script>
+<style>.soc svg.full{width:68px;height:68px}</style>
+<!-- سربرگ یکسان همهٔ صفحات -->
+<style>
+body>header,body.plain>header,#info>header{background:linear-gradient(115deg,#833ab4,#e1306c 55%,#f77737)!important;color:#fff!important;text-align:center;padding:24px 56px 70px;border-radius:0 0 36px 36px;font-size:16px;min-height:150px}
+body>header h1,body.plain>header h1,#info>header h1{display:block;font-size:22px;margin:0 0 8px;text-align:center}
+#psub{display:block;font-size:16px}
+#s3{position:relative;z-index:1;margin-top:-48px}
+#s3>.gh:first-of-type{display:none}
+#s3 .seg{box-shadow:0 3px 12px #0002;background:#fff}
+#s3 .seg .b:not(.light){background:#fce4ec}
+.dark #s3 .seg{background:#201c24}
+#info>.card{margin:-48px 14px 0;position:relative}
+</style>
+<script>
+(function(){
+  [['Shorts را باز کنید و دانلود کنید','Shorts پرانیزئ او ډاونلوډ یې کړئ'],
+   ['ویدیوهای دانلودشدهٔ شما','ستاسو ډاونلوډ شوې ویډیوګانې'],
+   ['برنامه را مطابق میل خود بسازید','اپ د خپلې خوښې سره سم کړئ'],
+   ['برنامه‌های ما را ببینید','زموږ اپونه وګورئ']].forEach(x=>ps.set(x[0],x[1]));
+  const head=document.querySelector('body>header'), h=head.querySelector('h1'), sub=h.nextSibling;
+  const list=[['یوتیوب دانلودر',sub.textContent],
+    ['مرورگر','Shorts را باز کنید و دانلود کنید'],
+    ['ذخیره‌شده‌ها','ویدیوهای دانلودشدهٔ شما'],
+    ['تنظیمات','برنامه را مطابق میل خود بسازید'],
+    ['برنامه‌های دیگر','برنامه‌های ما را ببینید']];
+  const oldTab=tab;
+  tab=function(n){
+    h.textContent=list[n][0]; sub.textContent=list[n][1];
+    document.querySelector('#s3>.ttl')?.remove();
+    oldTab(n);
+  };
+  document.querySelector('#s3>.ttl')?.remove();
+})();
+</script>
+<!-- ارتباط با برنامه‌نویس در صفحهٔ درباره -->
+<style>.devh{margin:26px 0 10px;font-weight:bold;text-align:center}</style>
+<script>
+(function(){
+  ps.set('راه‌های ارتباطی با برنامه‌نویس','له پروګرامر سره د اړیکې لارې');
+  const h=document.createElement('div'); h.className='devh';
+  h.textContent='راه‌های ارتباطی با برنامه‌نویس';
+  document.getElementById('about').append(h, document.querySelector('#contact .soc').cloneNode(true));
+})();
+</script>
+<!-- دکمهٔ عقب -->
+<script>
+(function(){
+  let trail=[0];
+  const oldTab=tab;
+  tab=function(n){
+    oldTab(n);
+    const i=trail.indexOf(n);
+    if(i>=0) trail.length=i+1; else trail.push(n);
+  };
+  window.goBack=function(){
+    for(const id of ['tour','pop','drawer','info']){
+      const e=document.getElementById(id);
+      if(getComputedStyle(e).display!=='none'){ e.style.display='none'; return true; }
+    }
+    if(trail.length>1){ tab(trail[trail.length-2]); return true; }
+    return false;
+  };
+  document.getElementById('sback').onclick=()=>goBack();
+})();
+</script>
+<!-- حلقهٔ انتظار دانلود -->
+<style>
+#bar{display:none!important}
+#load{display:none;position:relative;width:110px;height:110px;margin:20px auto 72px}
+#stop{position:absolute;top:122px;left:0;right:0;padding:8px;border-radius:10px;border:1px solid #e1306c;background:none;color:#e1306c;font-size:15px}
+#load .ring{position:absolute;inset:0;border-radius:50%;border:9px solid rgba(128,128,128,.2);border-top-color:#e1306c;border-right-color:#833ab4;animation:spin 1s linear infinite}
+#pct{display:block;text-align:center;line-height:110px;font-size:22px;font-weight:bold;color:#e1306c}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<script>
+(function(){
+  const box=document.createElement('div'); box.id='load';
+  box.innerHTML='<div class="ring"></div><span id="pct"></span>';
+  const stop=document.createElement('button'); stop.id='stop';
+  stop.onclick=()=>{ stop.disabled=true; App.cancel(); };
+  box.append(stop);
+  bar.after(box);
+  const draw=()=>{
+    const on=bar.style.display==='block';
+    box.style.display=on?'block':'none';
+    if(!on) stop.disabled=false;
+    stop.textContent=current_lang==='ps'?'لغوه':'لغو';
+    const v=Math.round(bar.value);
+    box.querySelector('#pct').textContent=v>0?v+'٪':'↓';
+  };
+  new MutationObserver(draw).observe(bar,{attributes:true,attributeFilter:['style','value']});
+})();
+</script>
+<!-- راهنمای اولیهٔ متحرک -->
+<style>
+#demo{position:relative;width:230px;max-width:100%;height:370px;margin:6px auto;border:6px solid #111;border-radius:30px;overflow:hidden;background:#000;color:#fff;font-size:12px;line-height:1.6}
+#demo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#demo>div{position:absolute}
+.reel{inset:0;background:linear-gradient(160deg,#2b5876,#4e4376 55%,#1d1b2f)}
+.play{top:42%;left:96px;opacity:.7}
+.side{right:8px;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.who{left:10px;bottom:14px;display:flex;gap:6px;align-items:center}
+.who i{width:26px;height:26px;border-radius:50%;background:#ccc}
+.sheet2{left:0;right:0;bottom:0;background:#262626;border-radius:16px 16px 0 0;padding:12px;animation:up .4s}
+.row2{display:flex;justify-content:space-around;margin-top:12px;text-align:center}
+.row2 span{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px}
+.row2 b{width:42px;height:42px;border-radius:50%;background:#444;display:flex;align-items:center;justify-content:center}
+.appv{inset:0;background:#faf8fb;color:#222;text-align:center}
+.appv header{background:linear-gradient(135deg,#833ab4,#e1306c,#f77737);color:#fff;padding:14px;font-size:14px}
+.fld{margin:16px 12px 8px;border:1px solid #bbb;border-radius:10px;padding:8px;height:36px;font-size:11px;white-space:nowrap;overflow:hidden}
+.bt{margin:8px 12px;border-radius:10px;padding:9px;background:#eee}
+.bt.go{background:#e1306c;color:#fff}
+#demo .o{width:90px;height:90px;margin:30px auto 8px;border-radius:50%;border:8px solid #0001;border-top-color:#e1306c;border-right-color:#833ab4;animation:spin 1s linear infinite}
+#demo .hit{position:relative}
+.hit::after{content:'';position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#fff8;border:2px solid #f77737;box-sizing:border-box;animation:tap 1.1s infinite}
+@keyframes tap{0%{transform:scale(1.7);opacity:0}50%{opacity:1}100%{transform:scale(.7);opacity:.3}}
+@keyframes up{from{transform:translateY(100%)}}
+</style>
+<script>
+(function(){
+  const T={
+    fa:['۱. در یوتیوب، زیر ویدیو دکمهٔ اشتراک‌گذاری را بزنید.','۲. «کپی پیوند» را بزنید.','۳. به این برنامه بیایید و «جای‌گذاری پیوند» را بزنید.','۴. دکمهٔ «دانلود» را بزنید.','۵. منتظر بمانید تا دانلود تمام شود.','۶. ویدیو در «ذخیره‌شده‌ها» است. از اینجا پخش، ارسال یا حذف کنید.'],
+    ps:['۱. په یوټیوب کې تر ویډیو لاندې د شریکولو تڼۍ ووهئ.','۲. «لینک کاپي کړئ» ووهئ.','۳. دې اپ ته راشئ او «لینک پېسټ کړئ» ووهئ.','۴. «ډاونلوډ» ووهئ.','۵. تر پای ته رسېدو پورې انتظار وکړئ.','۶. ویډیو په خوندي شویو کې ده. له دې ځایه یې وګورئ، ولېږئ یا ړنګه کړئ.']
+  };
+  const box=document.getElementById('tour'), card=box.firstElementChild;
+  card.innerHTML='<div id="demo" dir="rtl"></div><h3 id="tt"></h3><button class="b" id="nx"></button><button class="b light" id="sk"></button>';
+  const q=id=>document.getElementById(id);
+  let timer;
+  const i=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+  const heart=i('M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z');
+  const comment=i('M21 12a9 9 0 01-13 8l-5 1 1.5-4.500A9 9 0 1121 12z');
+  const send=i('M22 3L2 10l8 3 3 8zM10 13l5-4');
+  const chain=i('M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1');
+  const more=i('M5 12h.01M12 12h.01M19 12h.01');
+  const reel=hit=>'<div class="reel"></div><div class="play">'+i('M7 4l13 8-13 8z')+'</div><div class="who"><i></i><span dir="ltr">user_video</span></div><div class="side">'+heart+comment+'<span class="'+hit+'">'+send+'</span>'+more+'</div>';
+  const link='youtu.be/C8xAbc';
+  function screen(n,ps){
+    const paste=ps?'لینک پېسټ کړئ':'جای‌گذاری پیوند', dlt=ps?'ډاونلوډ':'دانلود';
+    if(n===0) return reel('hit');
+    if(n===1){
+      const item=(ic,t,c='')=>'<span><b class="'+c+'">'+ic+'</b>'+t+'</span>';
+      return reel('')+'<div class="sheet2"><div class="row2">'+item(send,ps?'لېږل':'ارسال')+item(chain,ps?'لینک کاپي':'کپی پیوند','hit')+item(more,ps?'نور':'بیشتر')+'</div></div>';
+    }
+    const head='<header>'+(ps?'یوټیوب ډاونلوډر':'یوتیوب دانلودر')+'</header>';
+    const body=n<4?'<div class="fld" dir="ltr" id="lk">'+(n===3?link:'')+'</div><div class="bt '+(n===2?'hit':'')+'">'+paste+'</div><div class="bt go '+(n===3?'hit':'')+'">'+dlt+'</div>':'<div class="o"></div><b id="dp">۰٪</b>';
+    return '<div class="appv">'+head+body+'</div>';
+  }
+  window.tour=function(n){
+    clearTimeout(timer); clearInterval(timer); step=n;
+    const ps=current_lang==='ps';
+    if(n>=6){
+      box.style.display='none';
+      try{ localStorage.setItem('seenTour','1'); }catch(e){}
+      tab(0); return;
+    }
+    drawer(false); tab(n===5&&window.App?2:0);
+    q('demo').style.display=n===5?'none':'block';
+    if(n<5) q('demo').innerHTML=screen(n,ps);
+    q('tt').textContent=T[ps?'ps':'fa'][n];
+    q('nx').textContent=n===5?(ps?'پوه شوم':'فهمیدم'):(ps?'بل':'بعدی');
+    q('sk').textContent=ps?'بندول':'بستن';
+    box.style.display='flex';
+    if(n===2) timer=setTimeout(()=>{ const l=q('lk'); if(l) l.textContent=link; },1200);
+    if(n===4){
+      let v=0;
+      timer=setInterval(()=>{
+        v+=5; const d=q('dp');
+        if(d) d.textContent=v<100?v.toLocaleString('fa-IR')+'٪':(ps?'خوندي شو ✓':'ذخیره شد ✓');
+        if(v>=100) clearInterval(timer);
+      },150);
+    }
+  };
+  q('nx').onclick=()=>tour(step+1);
+  q('sk').onclick=()=>tour(9);
+  let seen=false; try{ seen=!!localStorage.getItem('seenTour'); localStorage.setItem('seenTour','1'); }catch(e){}
+  if(!seen) setTimeout(()=>tour(0),600);
+})();
+</script>
+<!-- نوار شناور دانلود برنامه‌ها -->
+<style>
+#flt{display:none;position:fixed;left:12px;right:12px;bottom:90px;z-index:20;background:#201c24;color:#fff;border-radius:16px;padding:12px;font-size:13px;box-shadow:0 6px 20px #0006;touch-action:none;direction:rtl}
+#flt .tr{height:8px;border-radius:4px;background:#fff3;margin:8px 0;overflow:hidden}
+#flt .fl{height:8px;width:0;background:#e1306c}
+#flt button{border:1px solid #e1306c;background:none;color:#fff;border-radius:10px;padding:6px 16px;margin-left:8px}
+</style>
+<div id="flt"><b id="fn"></b><div class="tr"><div class="fl" id="ff"></div></div><div id="fi"></div><div id="fs"></div><button id="fc"></button><button id="fo"></button></div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), box=$('flt');
+  const tx=(fa,ps)=>current_lang==='ps'?ps:fa;
+  const mb=b=>(b/1048576).toFixed(1)+' MB';
+  let running=false;
+  window.appStart=(file,name)=>{
+    if(!running){
+      running=true; $('fn').textContent=name; $('ff').style.width='0';
+      $('fi').textContent=tx('در حال اتصال…','نښلول کېږي…');
+      $('fs').textContent=tx('در پوشهٔ Downloads ذخیره می‌شود.','د Downloads په فولډر کې خوندي کېږي.');
+      $('fc').textContent=tx('لغو','لغوه'); $('fo').style.display='none';
+    }
+    box.style.display='block'; App.appDownload(file);
+  };
+  window.appProg=(done,total)=>{
+    const p=total>0?Math.floor(done*100/total):0;
+    $('ff').style.width=p+'%';
+    $('fi').textContent=total>0?p+'٪ — '+mb(done)+' / '+mb(total):mb(done);
+  };
+  window.appEnd=(state,name)=>{
+    running=false;
+    $('fc').textContent=tx('بستن','بندول');
+    $('fs').textContent=state==='ok'?tx('ذخیره شد: Downloads/','خوندي شو: Downloads/')+name
+      :state==='cancel'?tx('دانلود لغو شد.','ډاونلوډ لغوه شو.'):tx('دانلود نشد. انترنت را بررسی کنید.','ډاونلوډ نه شو. انټرنټ وګورئ.');
+    $('fo').textContent=tx('باز کردن دانلودها','ډاونلوډونه خلاص کړئ');
+    $('fo').style.display=state==='ok'?'inline-block':'none';
+  };
+  $('fc').onclick=()=>{ if(running) App.appCancel(); else box.style.display='none'; };
+  $('fo').onclick=()=>App.showDownloads();
+  let dy=null;
+  box.onpointerdown=e=>{ if(e.target.tagName==='BUTTON') return; dy=e.clientY-box.offsetTop; box.setPointerCapture(e.pointerId); };
+  box.onpointermove=e=>{
+    if(dy===null) return;
+    box.style.bottom='auto';
+    box.style.top=Math.max(0,Math.min(innerHeight-box.offsetHeight,e.clientY-dy))+'px';
+  };
+  box.onpointerup=box.onpointercancel=()=>{ dy=null; };
+})();
+</script>
+<script>
+(function(){
+  [['دانلود فقط صدا','یوازې غږ ډاونلوډ کړئ'],['تاریخچه','تاریخچه'],['ورود به حساب YouTube','YouTube حساب ته ننوتل'],['خروج از حساب','له حساب څخه وتل'],
+   ['این پست به ورود با حساب نیاز دارد.','دا پوسټ حساب ته ننوتلو ته اړتیا لري.'],['یوتیوب محدودیت گذاشته است. بعداً دوباره امتحان کنید.','یوټیوب محدودیت لګولی. وروسته بیا هڅه وکړئ.'],
+   ['انترنت را بررسی کنید.','انټرنټ وګورئ.'],['حافظهٔ گوشی پر است.','د موبایل حافظه ډکه ده.'],['صدای جداگانه برای این ویدیو پیدا نشد.','د دې ویډیو جلا غږ ونه موندل شو.'],
+   ['دانلود نشد. پیوند را بررسی کنید.','ډاونلوډ ونه شو. لینک وګورئ.'],['دانلود لغو شد','ډاونلوډ لغوه شو']].forEach(x=>ps.set(x[0],x[1]));
+  const button=(text,act)=>{ const b=document.createElement('button'); b.className='b light'; b.textContent=text; b.onclick=act; return b; };
+  dl.after(button('دانلود فقط صدا',()=>App.audio(url.value)));
+  document.getElementById('s3').append(button('ورود به حساب YouTube',()=>tab(1)),button('خروج از حساب',()=>App.logout()));
+  window.thumb=(name,src)=>files.querySelectorAll('img').forEach(i=>{ if(i.dataset.n===name&&src) i.src=src; });
+  let was=false;
+  window.svc=(running,p,message,waiting)=>{
+    bar.value=p; bar.style.display=running?'block':'none';
+    const text=message+(running&&waiting?' (+'+waiting.toLocaleString('fa-IR')+')':'');
+    if(message) msg.textContent=text;
+    if(was&&!running&&document.getElementById('s2').classList.contains('on')) tab(2);
+    was=running;
+  };
+})();
+</script>
+<style>
+#msg{margin-top:12px}
+.appicon{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:24px;border:3px solid #fff9;
+  box-shadow:0 14px 24px #0006,0 4px 8px #0004;filter:saturate(1.1)}
+#drawer .top{min-height:230px;display:flex;align-items:center;justify-content:center;padding:36px 16px}
+#drawer .top .appicon{width:112px;height:112px;margin:0;border-radius:28px}
+html,body,#drawer,#drawer aside{touch-action:pan-y}
+#drawer{background:#0000;transition:background-color .3s ease}
+#drawer aside{transform:translateX(100%);transition:transform .3s cubic-bezier(.22,.8,.3,1);will-change:transform}
+#drawer.drag,#drawer.drag aside{transition:none}
+</style>
+<script>
+(function(){
+  if(window.App&&App.icon){
+    const src=App.icon();
+    const make=()=>{ const i=new Image(); i.src=src; i.className='appicon'; i.alt='یوتیوب دانلودر'; return i; };
+    document.querySelector('#drawer .top').replaceChildren(make());
+    document.getElementById('about').prepend(make());
+  }
+})();
+</script>
+<script>
+(function(){
+  const box=document.getElementById('drawer'), side=box.querySelector('aside');
+  let opened=false, timer, start=null;
+  const set=p=>{ side.style.transform='translateX('+(1-p)*100+'%)'; box.style.backgroundColor='rgba(0,0,0,'+0.47*p+')'; };
+  const show=()=>{ clearTimeout(timer); box.style.display='block'; side.offsetWidth; };
+  window.drawer=open=>{
+    if(!open&&box.style.display!=='block') return;
+    show(); box.classList.remove('drag'); opened=open; set(open?1:0);
+    if(!open) timer=setTimeout(()=>box.style.display='none',320);
+  };
+  const oldBack=window.goBack;
+  window.goBack=()=>{
+    const over=['tour','pop'].some(id=>getComputedStyle(document.getElementById(id)).display!=='none');
+    if(opened&&!over){ drawer(false); return true; }
+    return oldBack();
+  };
+  // منو همراه انگشت حرکت می‌کند
+  document.addEventListener('touchstart',e=>{
+    const t=e.touches[0];
+    const blocked=e.touches.length>1||e.target.closest('input,textarea,#flt,#tour,#pop,#hpop,#splash,.ad,#adpop')||(!opened&&getComputedStyle(info).display!=='none');
+    start=blocked?null:{x:t.clientX,y:t.clientY,base:opened?1:0,drag:false,lx:t.clientX,lt:e.timeStamp,v:0,p:opened?1:0};
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!start) return;
+    const t=e.touches[0], dx=t.clientX-start.x, dy=t.clientY-start.y;
+    if(!start.drag){
+      if(Math.abs(dx)<10&&Math.abs(dy)<10) return;
+      if(Math.abs(dx)<Math.abs(dy)||(start.base?dx<0:dx>0)){ start=null; return; }
+      start.drag=true; show(); box.classList.add('drag');
+    }
+    start.p=Math.max(0,Math.min(1,start.base-dx/side.offsetWidth));
+    start.v=(t.clientX-start.lx)/Math.max(1,e.timeStamp-start.lt);
+    start.lx=t.clientX; start.lt=e.timeStamp;
+    set(start.p);
+  },{passive:true});
+  const end=e=>{
+    if(start&&start.drag){
+      const fast=Math.abs(start.v)>0.35&&e.timeStamp-start.lt<100;
+      drawer(fast?start.v<0:start.p>0.5);
+    }
+    start=null;
+  };
+  document.addEventListener('touchend',end);
+  document.addEventListener('touchcancel',end);
+})();
+</script>
+<script>
+(function(){
+  const oldTab=tab;
+  tab=function(n){
+    oldTab(n);
+    if(!window.App||!App.hideBrowser) return;
+    if(n==1) App.browse(Math.round(document.querySelector('nav').offsetHeight*devicePixelRatio));
+    else App.hideBrowser();
+  };
+})();
+</script>
+<style>
+#s0 .card .b{position:relative}
+#s0 .card .b>svg{position:absolute;right:22px;top:50%;transform:translateY(-50%)}
+</style>
+<script>
+dl.nextElementSibling.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>');
+</script>
+<style>
+#hbtn{display:none;position:absolute;top:16px;left:14px;width:44px;height:44px;border:0;border-radius:14px;background:#fff;color:#c2185b;align-items:center;justify-content:center;box-shadow:0 4px 12px #0004}
+body.saved #hbtn{display:flex}
+.dark #hbtn{background:#201c24;color:#ff7aa8}
+#hlist .row{cursor:pointer}#hlist small{display:block;color:#999}
+.row .act{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:14px;background:#fce4ec;color:#c2185b;box-shadow:0 2px 6px #0002}
+.row .act.play{background:linear-gradient(135deg,#833ab4,#e1306c);color:#fff}
+.row .act.del{background:#fdeaea;color:#d32f2f}
+.dark .row .act:not(.play){background:#35202d}
+.mus{flex:none;width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#833ab4,#f77737)}
+</style>
+<div id="hpop" class="sheet"><div><h3>تاریخچه</h3><div id="hlist"></div><button class="b light">بستن</button></div></div>
+<script>
+(function(){
+  [['پیوند کپی شد ✓','لینک کاپي شو ✓'],['هنوز تاریخچه‌ای نیست.','تر اوسه تاریخچه نشته.']].forEach(x=>ps.set(x[0],x[1]));
+  const ic=(d,s=20)=>'<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+  const sheet=document.getElementById('hpop'), list=document.getElementById('hlist');
+  const close=()=>sheet.style.display='none';
+  sheet.onclick=e=>{ if(e.target===sheet) close(); };
+  sheet.querySelector('.b').onclick=close;
+  const open=()=>{
+    list.textContent='';
+    const items=JSON.parse(App.history());
+    if(!items.length) list.textContent='هنوز تاریخچه‌ای نیست.';
+    items.forEach(x=>{
+      const row=document.createElement('div'); row.className='row';
+      const t=document.createElement('span'); t.textContent=x.url; t.dir='ltr';
+      const s=document.createElement('small'); s.textContent=x.status; t.append(s);
+      row.append(t);
+      row.insertAdjacentHTML('beforeend',ic('M9 9h11v11H9zM5 15H4V4h11v1'));
+      row.onclick=()=>{ App.copy(x.url); s.textContent='پیوند کپی شد ✓'; };
+      list.append(row);
+    });
+    sheet.style.display='flex';
+  };
+  const btn=document.createElement('button'); btn.id='hbtn'; btn.setAttribute('aria-label','تاریخچه');
+  btn.innerHTML=ic('M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2',24); btn.onclick=open;
+  document.querySelector('body>header').append(btn);
+  const looks=[['play','M8 5l11 7-11 7z'],['share','M18 8a3 3 0 1 0-3-3 3 3 0 0 0 3 3zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4'],['del','M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6']];
+  const oldTab=tab;
+  tab=function(n){
+    close(); oldTab(n);
+    document.body.classList.toggle('saved',n==2);
+    if(n!=2) return;
+    files.querySelectorAll('.row').forEach(row=>{
+      row.querySelectorAll('button').forEach((b,i)=>{ b.className='act '+looks[i][0]; b.innerHTML=ic(looks[i][1]); });
+      const img=row.querySelector('img');
+      if(img&&img.dataset.n.includes('_audio.')){
+        const m=document.createElement('div'); m.className='mus';
+        m.innerHTML=ic('M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',30);
+        img.replaceWith(m);
+      }
+    });
+  };
+  const oldBack=window.goBack;
+  window.goBack=()=>{ if(sheet.style.display==='flex'){ close(); return true; } return oldBack(); };
+})();
+</script>
+<script>
+(function(){
+  [['پاک کردن تاریخچه','تاریخچه پاکه کړئ'],['برای تأیید دوباره بزنید','د تایید لپاره بیا ووهئ']].forEach(x=>ps.set(x[0],x[1]));
+  const list=document.getElementById('hlist'), clear=document.createElement('button');
+  clear.className='b light'; clear.style.color='#d32f2f';
+  let sure=false, timer;
+  const reset=()=>{ sure=false; clearTimeout(timer); clear.textContent='پاک کردن تاریخچه'; };
+  clear.onclick=()=>{
+    if(!sure){ sure=true; clear.textContent='برای تأیید دوباره بزنید'; timer=setTimeout(reset,3000); return; }
+    App.clearHistory(); reset(); list.textContent='هنوز تاریخچه‌ای نیست.';
+  };
+  reset(); list.after(clear);
+  document.getElementById('hbtn').addEventListener('click',reset);
+})();
+</script>
+<style>
+.ad{display:none;margin:0 14px 16px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 3px 12px #0002;position:relative;z-index:1}
+#s2 .ad{margin-top:-48px}#s2 .ad.on+#files{margin-top:0}
+.ad.on{display:block}
+.adhead{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-size:12px;color:#888}
+.adhead em{font-style:normal;background:#fce4ec;color:#c2185b;border-radius:8px;padding:2px 8px}
+.adhead button{border:0;background:none;color:#c2185b;font-size:16px}
+.adview{overflow:hidden;direction:ltr}.adtrack{display:flex;transition:transform .5s}
+.adcard{flex:0 0 100%;display:flex;gap:12px;align-items:center;padding:8px 12px 12px;direction:rtl;text-align:right}
+.adpic{width:92px;height:92px;flex:none;border-radius:14px;object-fit:cover;background:#fce4ec}
+.lock{display:flex;align-items:center;justify-content:center;background:#2a1f28;color:#fff;font-weight:bold;font-size:24px}
+.adcard b{display:block;font-size:14px;margin-bottom:8px}
+.adbtn{display:inline-block;border:0;border-radius:20px;background:#25d366;color:#fff;padding:8px 18px;font-weight:bold}
+.dots{display:flex;justify-content:center;gap:5px;padding:0 0 10px;direction:ltr}
+.dots i{width:7px;height:7px;border-radius:7px;background:#8886;transition:width .3s}.dots i.on{width:18px;background:#c2185b}
+.addesc,.adprice{display:none}
+#adpop{display:none;position:fixed;inset:0;z-index:30;flex-direction:column;background:#fff;text-align:right}
+#adbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;box-shadow:0 1px 8px #0001}
+#adx{width:42px;height:42px;border:0;border-radius:14px;background:#fce4ec;color:#c2185b;font-size:20px}
+#adbox{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#addock{padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 14px #0002}
+#addock:empty{display:none}#addock button{width:100%;margin:0;padding:15px;border-radius:30px;font-size:16px}
+#adbox .ad{margin:0;box-shadow:none;border-radius:0}
+#adpop .adcard{flex-direction:column;align-items:stretch;gap:0;box-sizing:border-box;min-width:0;padding:0 0 12px}
+#adpop .adpic{width:100%;height:auto;border-radius:0;object-fit:cover}
+#adpop .lock{aspect-ratio:1}
+#adpop .adcard>div:last-child{min-width:0;padding:14px 16px 0;line-height:1.9;overflow-wrap:anywhere}
+#adpop .adcard>div:last-child>b:first-child{font-size:19px}
+#adpop .addesc,#adpop .adprice{display:block}#adpop .adcard .adbtn{display:none}
+html.adlock,html.adlock body{overflow:hidden}
+#adzoom{display:none;position:fixed;inset:0;z-index:2;background:#000}
+#adzoom>div{width:100%;height:100%;overflow:auto;display:flex;direction:ltr;overscroll-behavior:contain}
+#adzoom img{width:100%;margin:auto;flex:none}#adzoom.big img{width:250%}
+#adzoom button{position:absolute;top:14px;right:16px;width:42px;height:42px;border:0;border-radius:14px;background:#fff;color:#c2185b;font-size:20px}
+#s0 .card .b:disabled{opacity:.45}
+.dark .ad,.dark #adpop{background:#201c24;color:#eee}
+</style>
+<div id="adpop"><div id="adbar"><b id="adtitle"></b><button id="adx" aria-label="بستن">✕</button></div><div id="adbox"></div><div id="addock"></div><div id="adzoom"><button aria-label="بستن">✕</button><div><img alt=""></div></div></div>
+<script>
+(function(){
+  if(!window.App||!App.ads) return;
+  const el=(tag,cls,text)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(text) e.textContent=text; return e; };
+  const store=(k,v)=>{ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; };
+  const adult=()=>store('adult')==='1', hidden=p=>p.adult&&!adult(), pop=document.getElementById('adpop'), box=document.getElementById('adbox');
+  const all=()=>{ try{ return JSON.parse(App.ads()); }catch(e){ return []; } };
+  // هر اسلایدر ده محصول؛ بدون تکرار در یک اسلایدر و بین اسلایدرها
+  function batch(self){
+    const list=[...new Map(all().map(p=>[p.image,p])).values()];
+    const used=new Set(slots.filter(s=>s!==self).flatMap(s=>s.items().map(p=>p.image)));
+    let pool=list.filter(p=>!used.has(p.image));
+    if(pool.length<Math.min(10,list.length)) pool=list;
+    let seen=JSON.parse(store('adSeen')||'[]');
+    let next=pool.filter(p=>!seen.includes(p.image)).slice(0,10);
+    if(next.length<Math.min(10,pool.length)){
+      next=next.concat(pool.filter(p=>!next.includes(p)).sort(()=>Math.random()-.5).slice(0,10-next.length));
+      seen=[];
+    }
+    store('adSeen',JSON.stringify([...new Set(seen.concat(next.map(p=>p.image)))]));
+    return next;
+  }
+  function picture(p){
+    if(hidden(p)) return el('div','adpic lock','+18');
+    const i=el('img','adpic'); i.src=App.adImage(p.image); i.alt=p.title; return i;
+  }
+  const order=p=>{ const b=el('button','adbtn','سفارش در واتساپ'); b.onclick=e=>{ e.stopPropagation(); App.link('https://wa.me/93790416918?text='+encodeURIComponent('سلام، می‌خواهم سفارش بدهم: '+p.title+(p.url?'\n'+p.url:''))); }; return b; };
+  const dock=document.getElementById('addock'), root_=document.documentElement;
+  const zoom=document.getElementById('adzoom'), big=zoom.querySelector('img');
+  const unzoom=()=>{ zoom.style.display='none'; zoom.classList.remove('big'); };
+  box.addEventListener('click',e=>{ if(e.target.matches('img.adpic')){ big.src=e.target.src; zoom.style.display='block'; } });
+  big.onclick=()=>zoom.classList.toggle('big');
+  zoom.querySelector('button').onclick=unzoom;
+  const close=()=>{ unzoom(); pop.style.display='none'; root_.classList.remove('adlock'); dock.textContent=''; box.textContent=''; if(App.adClosed) App.adClosed(); };
+  const open=title=>{ document.getElementById('adtitle').textContent=title; pop.style.display='flex'; root_.classList.add('adlock'); box.scrollTop=0; };
+  document.getElementById('adx').onclick=close;
+  const info=p=>{ const d=el('div'); d.append(el('b','',hidden(p)?'محصول مخصوص بزرگ‌سالان':p.title));
+    if(!hidden(p)) d.append(el('p','addesc',p.desc||''),el('b','adprice',p.price||'')); return d; };
+  function action(p){
+    if(!hidden(p)) return order(p);
+    const yes=el('button','b','۱۸ سال یا بیشتر دارم'); yes.onclick=()=>{ store('adult','1'); slots.forEach(s=>s.draw()); if(box.contains(done)) dock.replaceChildren(action(done.current())); else detail(p); };
+    return yes;
+  }
+  function detail(p){
+    const c=el('div','adcard'); c.append(picture(p),info(p));
+    box.replaceChildren(c); dock.replaceChildren(action(p)); open('تبلیغ');
+  }
+  function slider(){
+    const root=el('div','ad'), head=el('div','adhead'), view=el('div','adview'), track=el('div','adtrack');
+    let items=[], n=0, x=0, swiped=false, held=false, touched=0;
+    const release=()=>{ held=false; touched=Date.now(); };
+    const dots=el('div','dots');
+    const shop=el('span','','فروشگاه پارمیس '), again=el('button','','↻'); shop.append(again);
+    head.append(el('em','','تبلیغ'),shop); view.append(track); root.append(head,view,dots);
+    const go=i=>{ n=(i+items.length)%items.length||0; track.style.transform='translateX('+(-100*n)+'%)';
+      [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===n));
+      if(box.contains(root)&&items[n]) dock.replaceChildren(action(items[n])); };
+    root.items=()=>items; root.current=()=>items[n];
+    root.draw=()=>{
+      track.textContent='';
+      items.forEach(p=>{
+        const c=el('div','adcard'), d=info(p), b=order(p);
+        if(hidden(p)){ b.textContent='تأیید سن'; b.onclick=null; }
+        d.append(b);
+        c.append(picture(p),d); c.onclick=()=>{ if(!swiped&&!box.contains(root)) detail(p); }; track.append(c);
+      });
+      dots.replaceChildren(...items.map(()=>el('i')));
+      root.classList.toggle('on',items.length>0); if(items.length) go(n);
+    };
+    root.load=()=>{ items=batch(root); n=0; root.draw(); };
+    again.onclick=root.load;
+    view.addEventListener('touchstart',e=>{ x=e.touches[0].clientX; swiped=false; held=true; },{passive:true});
+    view.addEventListener('touchcancel',release,{passive:true});
+    view.addEventListener('touchend',e=>{ release(); const d=e.changedTouches[0].clientX-x; if(Math.abs(d)>40&&items.length){ swiped=true; go(n+(d<0?1:-1)); } },{passive:true});
+    setInterval(()=>{ if(items.length&&!document.hidden&&!box.contains(root)&&!held&&Date.now()-touched>4000) go(n+1); },4000);
+    return root;
+  }
+  const home=slider(), saved=slider(), done=slider(), slots=[home,saved,done];
+  document.querySelector('#s0 .card').after(home);
+  files.before(saved);
+  home.load();
+  window.adsReady=()=>{ if(home.items().length<10) home.load(); };
+  setTimeout(()=>App.adsSync(),30000);
+  const oldTab=tab;
+  tab=function(n){ oldTab(n); if(n==2) saved.load(); };
+  const oldSvc=window.svc; let was=false;
+  window.svc=(running,p,message,waiting)=>{
+    oldSvc(running,p,message,waiting);
+    if(was&&!running&&message==='ذخیره شد ✓'){
+      done.load();
+      if(done.classList.contains('on')){ if(App.adShown) App.adShown(); box.replaceChildren(done); open('ذخیره شد ✓'); dock.replaceChildren(action(done.current())); }
+    }
+    was=running;
+  };
+  const oldBack=window.goBack;
+  window.goBack=()=>{ if(zoom.style.display==='block'){ unzoom(); return true; } if(pop.style.display==='flex'){ close(); return true; } return oldBack(); };
+})();
+</script>
+<script>
+(function(){
+  const audio=dl.nextElementSibling, set=window.setUrl;
+  let busy=dl.disabled;
+  const valid=()=>/^https:\/\/((www|m|music)\.)?(youtube\.com\/(watch\?|shorts\/|live\/)|youtu\.be\/)\S+/.test(url.value.trim());
+  const refresh=()=>[dl,audio].forEach(b=>b.toggleAttribute('disabled',busy||!valid()));
+  // اپ با dl.disabled آماده بودن موتور را اعلام می‌کند
+  Object.defineProperty(dl,'disabled',{get:()=>busy,set:v=>{ busy=!!v; refresh(); }});
+  window.setUrl=u=>{ set(u); refresh(); };
+  refresh();
+})();
+</script>
+<script>
+(function(){
+  const s=document.createElement('select');
+  s.style.cssText='width:100%;padding:12px;margin:8px 0;border-radius:14px;font:inherit';
+  [['360','کیفیت ۳۶۰'],['720','کیفیت ۷۲۰'],['1080','کیفیت ۱۰۸۰']].forEach(q=>s.add(new Option(q[1],q[0])));
+  s.value=localStorage.q||'720';
+  s.onchange=()=>{ localStorage.q=s.value; App.quality(s.value); };
+  App.quality(s.value); dl.before(s);
+})();
+</script>
+</body>
+</html>
